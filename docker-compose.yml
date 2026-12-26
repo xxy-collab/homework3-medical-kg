@@ -1,0 +1,16 @@
+# 本地开发/备份用 TuGraph（远端阿里云实例是主库，本文件用于在本地一键起同构实例）
+# 启动：TUGRAPH_PASSWORD='<local-password>' docker compose up -d
+# 管理界面：http://127.0.0.1:7070 （Bolt: bolt://127.0.0.1:7687，图名 medical_kg_local）
+services:
+  tugraph:
+    image: tugraph/tugraph-runtime-centos7:latest
+    container_name: medkg_tugraph_local
+    ports:
+      - "7070:7070"   # Web 控制台 + REST
+      - "7687:7687"   # Bolt
+      - "9090:9090"   # RPC
+    environment:
+      - TUGRAPH_DEFAULT_PASSWORD=${TUGRAPH_PASSWORD:?请在环境变量中设置 TUGRAPH_PASSWORD}
+    volumes:
+      - ./data/tugraph_local:/var/lib/lgraph
+    restart: unless-stopped

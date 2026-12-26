@@ -1,0 +1,292 @@
+{
+  "graph": "medical_kg_cn",
+  "created_graph": true,
+  "created_vertex_labels": [
+    "Disease",
+    "Symptom",
+    "Drug",
+    "Examination"
+  ],
+  "created_edge_labels": [
+    "HAS_SYMPTOM",
+    "USES_DRUG",
+    "RECOMMENDS_EXAM",
+    "RELATED_DISEASE"
+  ],
+  "vertex_schema": {
+    "Disease": {
+      "label": "Disease",
+      "primary": "name",
+      "properties": [
+        {
+          "index": false,
+          "name": "mention_count",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": true,
+          "name": "name",
+          "optional": false,
+          "type": "STRING",
+          "unique": true
+        },
+        {
+          "index": false,
+          "name": "description",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "VERTEX"
+    },
+    "Symptom": {
+      "label": "Symptom",
+      "primary": "name",
+      "properties": [
+        {
+          "index": false,
+          "name": "mention_count",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": true,
+          "name": "name",
+          "optional": false,
+          "type": "STRING",
+          "unique": true
+        },
+        {
+          "index": false,
+          "name": "description",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "VERTEX"
+    },
+    "Drug": {
+      "label": "Drug",
+      "primary": "name",
+      "properties": [
+        {
+          "index": false,
+          "name": "mention_count",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": true,
+          "name": "name",
+          "optional": false,
+          "type": "STRING",
+          "unique": true
+        },
+        {
+          "index": false,
+          "name": "description",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "VERTEX"
+    },
+    "Examination": {
+      "label": "Examination",
+      "primary": "name",
+      "properties": [
+        {
+          "index": false,
+          "name": "mention_count",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": true,
+          "name": "name",
+          "optional": false,
+          "type": "STRING",
+          "unique": true
+        },
+        {
+          "index": false,
+          "name": "description",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "VERTEX"
+    }
+  },
+  "edge_schema": {
+    "HAS_SYMPTOM": {
+      "constraints": [
+        [
+          "Disease",
+          "Symptom"
+        ]
+      ],
+      "label": "HAS_SYMPTOM",
+      "properties": [
+        {
+          "index": false,
+          "name": "support",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": false,
+          "name": "qa_id",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "evidence",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "scope",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "method",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "EDGE"
+    },
+    "USES_DRUG": {
+      "constraints": [
+        [
+          "Disease",
+          "Drug"
+        ]
+      ],
+      "label": "USES_DRUG",
+      "properties": [
+        {
+          "index": false,
+          "name": "support",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": false,
+          "name": "qa_id",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "evidence",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "scope",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "method",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "EDGE"
+    },
+    "RECOMMENDS_EXAM": {
+      "constraints": [
+        [
+          "Disease",
+          "Examination"
+        ]
+      ],
+      "label": "RECOMMENDS_EXAM",
+      "properties": [
+        {
+          "index": false,
+          "name": "support",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": false,
+          "name": "qa_id",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "evidence",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "scope",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "method",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "EDGE"
+    },
+    "RELATED_DISEASE": {
+      "constraints": [
+        [
+          "Disease",
+          "Disease"
+        ]
+      ],
+      "label": "RELATED_DISEASE",
+      "properties": [
+        {
+          "index": false,
+          "name": "support",
+          "optional": true,
+          "type": "INT64"
+        },
+        {
+          "index": false,
+          "name": "qa_id",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "evidence",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "scope",
+          "optional": true,
+          "type": "STRING"
+        },
+        {
+          "index": false,
+          "name": "method",
+          "optional": true,
+          "type": "STRING"
+        }
+      ],
+      "type": "EDGE"
+    }
+  }
+}

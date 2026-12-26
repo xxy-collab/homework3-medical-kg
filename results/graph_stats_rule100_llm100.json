@@ -1,0 +1,25 @@
+{
+  "rule_dialogues": 100,
+  "llm_dialogues": 100,
+  "llm_strict": false,
+  "nodes": 368,
+  "edges": 268,
+  "nodes_by_type": {
+    "Disease": 93,
+    "Drug": 68,
+    "Examination": 76,
+    "Symptom": 131
+  },
+  "edges_by_relation": {
+    "HAS_SYMPTOM": 131,
+    "RECOMMENDS_EXAM": 80,
+    "RELATED_DISEASE": 5,
+    "USES_DRUG": 52
+  },
+  "edges_by_method": {
+    "llm": 200,
+    "rule+llm": 23,
+    "rule": 45
+  },
+  "avg_support": 1.112
+}

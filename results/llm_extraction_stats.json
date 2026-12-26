@@ -1,0 +1,19 @@
+{
+  "dialogues": 100,
+  "parse_ok": 89,
+  "entities": 487,
+  "relations": 234,
+  "entity_by_type": {
+    "Disease": 169,
+    "Examination": 93,
+    "Drug": 74,
+    "Symptom": 151
+  },
+  "relation_by_type": {
+    "RECOMMENDS_EXAM": 78,
+    "USES_DRUG": 42,
+    "HAS_SYMPTOM": 110,
+    "RELATED_DISEASE": 4
+  },
+  "avg_seconds": 16.79
+}
