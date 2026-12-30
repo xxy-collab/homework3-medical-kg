@@ -2,7 +2,7 @@
 
 **专业综合实践 · 实验三**　|　TuGraph + Kùzu + Qwen2.5-3B-Instruct　|　2026 年 12 月
 
-[复现指南](docs/复现指南.md)　·　[验收清单](docs/验收清单.md)　·　[PDF 排版稿（9 页）](output/pdf/医疗知识图谱对话系统-实验报告.pdf)　·　[实验截图](docs/screenshots/v2/)　·　[网页演示下载](#网页演示)
+[复现指南](docs/复现指南.md)　　·　[PDF 排版稿（9 页）](output/pdf/医疗知识图谱对话系统-实验报告.pdf)　·　[实验截图](docs/screenshots/v2/)　·　[网页演示下载](#网页演示)
 
 ## 四项作业要求与完成情况
 
@@ -335,11 +335,8 @@ python scripts/local_run.py                       # 一键重跑清洗、建图�
 | 内容 | 入口 |
 |---|---|
 | 操作与复现步骤 | [docs/复现指南.md](docs/复现指南.md) |
-| 逐项验收对照 | [docs/验收清单.md](docs/验收清单.md) |
 | 截图 | [docs/screenshots/v2/](docs/screenshots/v2/)（V2 控制台、终端、问答）、[docs/screenshots/](docs/screenshots/)（V1）、[v1 终端存档](docs/screenshots/v1/) |
 | 核心记录 | [graph.json](results/v2/graph.json)、[clean.json](results/v2/clean.json)、[connection_test.json](results/v2/connection_test.json)、[medical_kg_cn_verify.json](results/v2/medical_kg_cn_verify.json)、[historical_strict.json](results/v2/historical_strict.json)、[binding.json](results/v2/binding.json)、[benchmark.json](results/v2/benchmark.json) |
 | 数据 | [data/](data/)（原始 CSV、处理结果、词典、标注、测试集） |
 | 代码 | [scripts/](scripts/)（清洗、抽取、建图、Text2Cypher、评测）· [tests/](tests/) |
 | 报告 | [PDF 排版稿（9 页）](output/pdf/医疗知识图谱对话系统-实验报告.pdf) · [排版源文件](docs/report.html) |
-
-数据仅用于课程实验；图中的关系与问答回答均由语料自动抽取，未经医学核验。
