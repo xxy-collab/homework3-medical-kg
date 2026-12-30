@@ -4,19 +4,6 @@
 
 [复现指南](docs/复现指南.md)　　·　[PDF 排版稿（9 页）](output/pdf/医疗知识图谱对话系统-实验报告.pdf)　·　[实验截图](docs/screenshots/v2/)　·　[网页演示下载](#网页演示)
 
-## 四项作业要求与完成情况
-
-点击第一列进入相应章节。每一节都列出作业要求、实现步骤和验证结果。
-
-| 作业要求 | 完成内容与关键结果 | 验证材料 |
-|---|---|---|
-| [一、环境部署](#一环境部署) | 登录 TuGraph，使用 Python 分别通过 REST 和 Bolt 读回 360 个节点和 680 条边。两种接口各通过 7 项标准查询。 | [管理页](docs/screenshots/v2/tugraph-home.png) · [连接自检](results/v2/connection_test.json) |
-| [二、图谱构建](#二图谱构建) | 从 7,644 条问答中保留 7,239 条。抽取并融合 4 类实体和 4 类关系，保留 2,537 条来源索引，按六个维度评估质量。 | [图模型](docs/screenshots/v2/tugraph-schema.png) · [全图读回](results/v2/medical_kg_cn_verify.json) |
-| [三、基础 Text2Cypher](#三基础-text2cypher) | 配置模型接口，构造含图结构和示例的提示词。规则与模型均可生成查询，交互终端展示答案、证据与越界拒答。 | [转换代码](scripts/text2cypher.py) · [交互截图](docs/screenshots/v2/cli.png) |
-| [四、功能测试与对比](#四功能测试与对比) | 使用 150 题对比基线和提示词。另测 40 题，新规则答对 38 题，Qwen 示例组答对 24 题，实体归一化后答对 31 题。 | [基线复算](results/v2/historical_strict.json) · [消融记录](results/v2/binding.json) |
-
-[结论与局限](#结论与局限)　·　[复现与材料](#附录复现与材料)
-
 ---
 
 ## 一、环境部署
