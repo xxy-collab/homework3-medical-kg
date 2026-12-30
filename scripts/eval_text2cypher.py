@@ -30,8 +30,7 @@ def is_correct(case: dict, outcome: dict) -> bool:
     if gold_type == "unsupported":
         if outcome.get("unsupported"):
             return True
-        if outcome.get("intent") == "blocked":
-            return True
+        # 不把格式错误、安全校验失败计为正确拒答。
         return False
     if outcome.get("unsupported") or outcome.get("error") or not outcome.get("executed"):
         return False

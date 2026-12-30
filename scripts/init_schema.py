@@ -40,18 +40,20 @@ def ensure_vertex_label(db: TuGraphClient, label: str, graph: str) -> bool:
     return True
 
 
-def ensure_edge_label(db: TuGraphClient, label: str, graph: str) -> bool:
+def ensure_edge_label(db: TuGraphClient, label: str, graph: str, *, source_refs: bool = False) -> bool:
     if label in db.edge_labels(graph):
         return False
     src, dst = EDGE_SCHEMA[label]
     constraints = json.dumps([[src, dst]], ensure_ascii=False)
     fields = "".join(f", '{name}', '{typ}', true" for name, typ in EDGE_PROPS)
+    if source_refs:
+        fields += ", 'source_refs', 'STRING', true"
     stmt = f"CALL db.createEdgeLabel('{label}', {cypher_str(constraints)}{fields})"
     db.rows(stmt, graph)
     return True
 
 
-def init_schema(db: TuGraphClient, graph: str, reset: bool = False) -> dict:
+def init_schema(db: TuGraphClient, graph: str, reset: bool = False, *, source_refs: bool = False) -> dict:
     if reset and db.graph_exists(graph):
         db.delete_graph(graph)
         log(f"已删除旧图 {graph}")
@@ -65,7 +67,7 @@ def init_schema(db: TuGraphClient, graph: str, reset: bool = False) -> dict:
         if ensure_vertex_label(db, label, graph):
             created_v.append(label)
     for label in EDGE_SCHEMA:
-        if ensure_edge_label(db, label, graph):
+        if ensure_edge_label(db, label, graph, source_refs=source_refs):
             created_e.append(label)
     # 读回真实 Schema，确认建表成功
     schema = {label: json.loads(db.rows(f"CALL db.getVertexSchema('{label}')", graph)[0][0])

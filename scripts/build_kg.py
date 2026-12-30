@@ -158,6 +158,8 @@ def import_graph(db: TuGraphClient, graph: str, nodes: list[dict], edges: list[d
             f"r.scope = {cypher_str(e['scope'])}, r.method = {cypher_str(e['method'])}, "
             f"r.support = {int(e['support'])}"
         )
+        if "source_refs" in e:
+            stmt += f", r.source_refs = {cypher_str(e['source_refs'])}"
         db.rows(stmt, graph)
         if i % 500 == 0:
             log(f"  关系 {i}/{len(target_edges)}")

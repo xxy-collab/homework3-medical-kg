@@ -69,7 +69,7 @@ class GraphVocab:
         for label in NODE_LABELS:
             rows = db.rows(f"MATCH (n:{label}) RETURN n.name", graph)
             self.by_label[label] = {row[0] for row in rows if row and row[0]}
-        lexicon = load_lexicon()
+        lexicon = getattr(db, "lexicon", None) or load_lexicon()
         self.term_map: dict[str, tuple[str, str]] = {}
         for label, names in self.by_label.items():
             for name in names:
@@ -116,7 +116,7 @@ class GraphVocab:
 # --------------------------------------------------------------------------- #
 FORBIDDEN = ["CREATE", "MERGE", "SET", "DELETE", "DETACH", "REMOVE", "DROP", "CALL", "LOAD",
              "CSV", "FOREACH", "ALTER", "GRANT", "REVOKE", "IMPORT", "COPY", "INDEX",
-             "CONSTRAINT", "UNION", "PROFILE", "EXPLAIN"]
+             "CONSTRAINT", "ATTACH", "INSTALL", "USE", "EXPORT", "IMPORT", "UNION", "PROFILE", "EXPLAIN"]
 WRITE_INTENT_WORDS = ["删除", "清空", "去掉", "移除", "修改", "更新", "插入", "创建", "新增",
                       "添加", "改成", "重命名", "写入", "drop", "delete", "merge", "create",
                       "update", "insert", "remove", "alter"]
@@ -129,6 +129,8 @@ def clean_cypher(text: str) -> str:
         raw = re.sub(r"\s*```$", "", raw).strip()
     if not raw:
         return ""
+    if ";" in raw.rstrip(";"):
+        return raw
     # 取第一条以 MATCH / WITH 开头的行；若模型输出前缀说明则从 MATCH 处截取
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
     candidate = ""
@@ -147,7 +149,7 @@ def is_readonly(cypher: str) -> tuple[bool, str]:
     if not cypher:
         return False, "空语句"
     upper = cypher.upper()
-    if ";" in cypher:
+    if any(tok in cypher for tok in (";", "//", "/*", "*/", "\x00")):
         return False, "不允许多条语句"
     for kw in FORBIDDEN:
         if re.search(rf"\b{kw}\b", upper):
@@ -196,8 +198,15 @@ def _detect_target(q: str) -> str | None:
 
 
 def rule_generate(question: str, vocab: GraphVocab) -> dict:
-    q = norm_text(question)
+    q = re.sub(r"\s+", "", norm_text(question))
+    q = re.sub("不舒服|有哪些征象|有啥表现|临床表现|症候|症状表现", "症状", q)
+    q = re.sub("伴发哪些疾病|合并什么病|关联多少种疾病|关联哪些病|并发哪些疾病",
+               lambda m: "相关疾病有多少种" if "多少" in m[0] else "相关疾病", q)
+    q = q.replace("引起的其他疾病","相关疾病").replace("引起的疾病","相关疾病").replace("都会出现","共同出现")
+    q = re.sub(r"查(?=几项|几种|多少项)", "检查", q)
     base = {"method": "rule", "intent": "unsupported", "cypher": None, "entity_meta": {}}
+    if not q or len(q)>200 or re.search("剂量|几片|处方|开药|用量|几毫克|确诊|诊断一下",q):
+        return {**base, "unsupported_reason":"请输入简短图谱检索问题，不能提供诊断或处方"}
     # 写操作 / 越界主题拦截
     if any(w in q.lower() for w in WRITE_INTENT_WORDS):
         return {**base, "unsupported_reason": "仅支持只读查询，涉及写入/修改的请求已被安全策略拒绝"}
@@ -221,6 +230,13 @@ def rule_generate(question: str, vocab: GraphVocab) -> dict:
         return {**base, "intent": intent, "entity_meta": meta,
                 "cypher": f"MATCH {pattern} RETURN {projection} ORDER BY answer LIMIT 50"}
 
+    if len(diseases)>2 or len(symptoms)>2:
+        return {**base, "unsupported_reason":"请减少查询中的实体数量"}
+    if len(diseases)==1 and re.search(r"(哪些病|什么病|哪些疾病|什么疾病).{0,8}(引起|导致|并发|诱发|继发)",q):
+        return list_query("RELATED_DISEASE_REVERSE",
+                          f"(x:Disease)-[:RELATED_DISEASE]->(d:Disease {{name:{q_(diseases[0])}}})")
+    if len(diseases)==1 and sum(any(w in q for w in ws) for _,ws in TARGET_PATTERNS)>1 and not any(k in q for k in ("相关疾病","并发症","合并症")):
+        return {**base, "unsupported_reason":"一次请查询一种关系"}
     # (a) 多跳：疾病的相关疾病 -> 它们的症状
     if (len(diseases) == 1 and any(k in q for k in ("相关疾病", "并发症", "合并症"))
             and any(k in q for k in ("症状", "表现"))):
@@ -271,6 +287,8 @@ def rule_generate(question: str, vocab: GraphVocab) -> dict:
 
     # (e) 反向：症状/药物/检查 -> 疾病
     if not diseases or ("哪些疾病" in q or "什么病" in q):
+        if len(symptoms)+len(drugs)+len(exams)!=1 or not any(k in q for k in ("疾病","哪些病","什么病","哪种病","哪些疾患")):
+            return {**base,"unsupported_reason":"请说明要查询的实体和关系"}
         if symptoms:
             s = symptoms[0]
             return list_query("HAS_SYMPTOM_REVERSE",
@@ -395,7 +413,7 @@ def verbalize(question: str, outcome: dict) -> str:
     disclaimer = "（结果来自医患问答自动抽取的图谱，仅供课堂实验参考，不作为医疗建议。）"
     if outcome.get("unsupported"):
         reason = outcome.get("reason") or "超出图谱覆盖范围"
-        return f"抱歉，当前图谱无法回答「{question}」：{reason}。本图谱仅覆盖疾病、症状、药物、检查四类实体及其四类关系。"
+        return f"当前图谱无法回答「{question}」。{reason}。"
     if outcome.get("error"):
         return f"抱歉，查询执行失败：{outcome['error']}。"
     answer = outcome.get("answer")
@@ -423,13 +441,13 @@ def verbalize(question: str, outcome: dict) -> str:
         prefix += "符合条件的疾病包括："
     elif intent.startswith("HAS_SYMPTOM_FORWARD"):
         d = (meta.get("diseases") or [""])[0]
-        prefix += f"{d}的常见症状包括："
+        prefix += f"{d}在语料中关联的症状包括："
     elif intent.startswith("USES_DRUG_FORWARD"):
         d = (meta.get("diseases") or [""])[0]
-        prefix += f"{d}常用药物包括："
+        prefix += f"{d}在语料中关联的药物包括："
     elif intent.startswith("RECOMMENDS_EXAM_FORWARD"):
         d = (meta.get("diseases") or [""])[0]
-        prefix += f"{d}需要做的检查包括："
+        prefix += f"{d}在语料中关联的检查包括："
     elif intent.startswith("RELATED_DISEASE_FORWARD"):
         d = (meta.get("diseases") or [""])[0]
         prefix += f"{d}可能相关的疾病/并发症包括："
@@ -439,14 +457,19 @@ def verbalize(question: str, outcome: dict) -> str:
 
 
 def answer_question(question: str, method: str, db: TuGraphClient, vocab: GraphVocab | None = None,
-                    schema: dict | None = None, api: LLMClient | None = None) -> dict:
+                    schema: dict | None = None, api: LLMClient | None = None, bind_names: bool = False) -> dict:
     t0 = time.perf_counter()
-    if method == "rule":
+    if method != "rule" and any(word in norm_text(question).lower() for word in WRITE_INTENT_WORDS):
+        gen = {"unsupported_reason":"仅允许查询，已拦截写入请求","intent":"blocked"}
+    elif method == "rule":
         vocab = vocab or GraphVocab(db)
         gen = rule_generate(question, vocab)
     else:
         schema = schema or read_graph_schema(db)
         gen = llm_generate(question, method, schema=schema, api=api)
+        if bind_names and gen.get('cypher'):
+            from bind_entities import bind
+            gen['cypher']=bind(gen['cypher'],vocab or GraphVocab(db))
 
     outcome = {
         "question": question, "method": method, "intent": gen.get("intent"),

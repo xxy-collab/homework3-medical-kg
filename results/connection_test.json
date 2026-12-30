@@ -1,14 +1,6 @@
 {
-  "url": "http://8.136.142.137:7070",
-  "user": "admin",
-  "password_masked": "***************VO",
   "rest_login_ok": true,
   "login_ms": 81.4,
-  "graphs": [
-    "default",
-    "lastfm",
-    "medical_kg_cn"
-  ],
   "target_graph": "medical_kg_cn",
   "graph_exists": true,
   "rest_return_1": 1,

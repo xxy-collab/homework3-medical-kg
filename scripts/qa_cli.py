@@ -13,8 +13,7 @@ from __future__ import annotations
 import argparse
 
 from kg_common import LLMClient, TuGraphClient
-from text2cypher import (METHODS, METHOD_LABELS, GraphVocab, answer_question,
-                         read_graph_schema)
+from text2cypher import METHODS, METHOD_LABELS, GraphVocab, answer_question, read_graph_schema
 
 
 def show(outcome: dict) -> None:
@@ -41,20 +40,46 @@ def show(outcome: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="医疗知识图谱问答系统")
     parser.add_argument("--method", default="rule", choices=METHODS)
+    parser.add_argument("--bind-names", action="store_true", help="按实体类别归一化模型查询中的别名")
+    parser.add_argument("--gguf", help="本地 Qwen GGUF 路径，配合 --local 和大模型方法使用")
+    parser.add_argument("--local", action="store_true", help="从 V2 CSV 加载内存图，无需远端凭据")
     parser.add_argument("-q", "--question", default="")
     args = parser.parse_args()
 
-    db = TuGraphClient()
+    if args.local:
+        from local_graph import LocalGraph
+
+        db = LocalGraph()
+    else:
+        db = TuGraphClient()
     vocab = GraphVocab(db)
-    schema = read_graph_schema(db)
-    api = LLMClient() if args.method != "rule" else None
+    schema = db.schema() if args.local else read_graph_schema(db)
+    if args.gguf:
+        if not args.local or args.method == "rule":
+            parser.error("--gguf 需同时指定 --local 和大模型方法")
+        from llm_check import Offline
+
+        api = Offline(args.gguf)
+    else:
+        api = LLMClient() if args.method != "rule" else None
     print("=" * 66)
-    print(" 医学知识图谱问答系统（TuGraph + Text2Cypher）")
-    print(f" 图库：{db.url} / {db.graph}   |   方法：{METHOD_LABELS[args.method]}")
+    print(" 医学知识图谱问答系统（" + ("Kùzu" if args.local else "TuGraph") + " + Text2Cypher）")
+    print(f" 图库：{db.graph}   |   方法：{METHOD_LABELS[args.method]}")
     print("=" * 66)
 
+    def ask(q):
+        from local_graph import evidence
+
+        result = answer_question(
+            q, args.method, db, vocab=vocab, schema=schema, api=api, bind_names=args.bind_names
+        )
+        show(result)
+        for row in evidence(db, result)[:5]:
+            print("证据", row[0], " | ".join(str(x) for x in row[1:]))
+        print("审核状态：语料自动抽取，未经医学核验。")
+
     if args.question:
-        show(answer_question(args.question, args.method, db, vocab=vocab, schema=schema, api=api))
+        ask(args.question)
         return
     while True:
         try:
@@ -68,7 +93,7 @@ def main() -> None:
             print("问答结束。")
             break
         try:
-            show(answer_question(question, args.method, db, vocab=vocab, schema=schema, api=api))
+            ask(question)
         except Exception as exc:  # noqa: BLE001
             print(f"处理失败：{type(exc).__name__}: {exc}")
 
