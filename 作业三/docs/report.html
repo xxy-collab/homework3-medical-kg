@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>医疗知识图谱对话系统 · 专业综合实践</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.72 "PingFang SC","Microsoft YaHei",sans-serif;color:#192f47;background:#e3edf0}
+section{width:210mm;height:297mm;margin:0 auto;position:relative;background:white;padding:23mm 18mm 20mm;break-after:page}
+section:last-child{break-after:auto}
+header,footer{position:absolute;left:18mm;right:18mm;display:flex;justify-content:space-between;color:#4d6277;font-size:12px;align-items:center}
+header{top:10mm;border-bottom:1px solid #c7dae0;padding-bottom:7px}footer{bottom:9mm;border-top:1px solid #c7dae0;padding-top:7px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:40px;letter-spacing:1px;line-height:1.4}h2{font-size:28px;line-height:1.4;margin-bottom:12px}h3{font-size:17px;color:#067e78;margin:16px 0 4px}p{margin:7px 0;text-align:justify}b{color:#006f67}.num{font-size:14px;letter-spacing:2px;font-weight:bold;color:#087975;margin:0 0 8px}
+figure{margin:14px 0 10px}img{display:block;object-fit:contain;max-width:100%;max-height:384px;margin:auto;border:1px solid #cadae2;border-radius:6px}
+figcaption,.small{font-size:12.5px;color:#526d80;line-height:1.65;margin-top:6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair img{width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0 9px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #dbe6ea}th{color:#145c60;background:#e9f5f4}td:not(:first-child),th:not(:first-child){text-align:right}
+blockquote{margin:14px 0;border-left:3px solid #058b82;background:#eff8f7;padding:11px 15px;font-size:14.5px}pre{background:#eef4f8;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Menlo,"PingFang SC",monospace;padding:13px;color:#203d5f;border-radius:6px}
+.cover{background:linear-gradient(165deg,#edfaf9 0%,white 65%);padding-top:25mm}.cover img{max-height:427px;border-radius:9px}.cover figure{margin:23px 0}.cover p{font-size:16px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:5px 26px;font-size:14px;margin-top:8px}.toc div{display:flex;gap:13px;border-bottom:1px solid #cfdee3;padding-bottom:5px}.wide img{max-height:420px}.mini img{max-height:224px}section:nth-of-type(6) img{max-height:340px}.console .pair img{max-height:276px}.console .mini img{max-height:200px}.console figure{margin:8px 0 6px}
+a{color:#036b68}section+section{margin-top:8px}@media print{section+section{margin:0}}
+</style>
+<section class="cover">
+<div class="num">专业综合实践　 /　 实验三</div>
+<h1>医疗知识图谱对话系统</h1>
+<p>从内科医患问答抽取关系，用自然语言检索图谱并回查原文。</p>
+<figure><img src="screenshots/v2/overview.png"><figcaption>图 1　系统概览。中心节点的连线来自重建后的图谱，底部为原版查询实验的严格复算。</figcaption></figure>
+<p>一句“血压高有哪些不舒服”暴露了两个问题。查询中的实体名称要能对应图中的节点，返回的每项结果也要能找到原文。围绕这两点，本实验分别检查了建图和问答。</p>
+<h3>目录</h3>
+<div class="toc"><div><b>02</b>环境与版本</div><div><b>03</b>控制台中的 V2</div><div><b>04</b>清洗与关系抽取</div><div><b>05</b>图谱质量与证据</div><div><b>06</b>交互问答与两跳查询</div><div><b>07</b>原始实验复算</div><div><b>08</b>补充测试与消融</div><div><b>09</b>复现、结论和边界</div></div>
+</section>
+<section>
+<div class="num">01　环境部署</div><h2>先确定查询运行在哪一版图上</h2>
+<p>原实验用 Python 通过 REST 登录 TuGraph，在指定图上执行 Cypher，并用 Bolt 执行 <b>RETURN 1</b> 检查连接。2026 年 12 月 25 日保存的连接记录显示，两种方式均成功。管理界面和读回记录一致，共有 338 个节点、1,368 条有向边。图 2 至图 4 为当时的截图，控制台现状见图 5 至图 9。</p>
+<div class="pair"><figure><img src="screenshots/01-login.png"><figcaption>图 2　原实验登录页。选择协议，填写连接地址与账号。</figcaption></figure><figure><img src="screenshots/02-home.png"><figcaption>图 3　原版 V1 管理页。核对当时的图名及点边数。</figcaption></figure></div>
+<figure class="mini"><img src="screenshots/03-query-result.png"><figcaption>图 4　原实验在控制台查询疾病关联的症状，同时返回 qa_id 和 evidence。结果区用于核对证据。</figcaption></figure>
+<h3>V2 重新入库与读回　·　2026 年 12 月 30 日</h3>
+<p>确认同名图不存在后，重建 medical_kg_cn。REST 和 Bolt 分别读回 360 个节点、680 条关系和 2,537 条来源索引。全部字段与本地记录一致，两种接口各通过 7 项标准查询。</p>
+<blockquote><b>跨引擎校验</b>　通过 Bolt 重放 V2 的 132 条回归查询和 20 条补充查询，152 次结果均与本地 Kùzu 0.11.3 一致。此次对比仅统计实际执行的查询，拒答另行评分。</blockquote>
+</section>
+<section class="console">
+<div class="num">01　环境部署　 /　 控制台复核</div><h2>同一张图在管理页、子图与 Bolt 通道中</h2>
+<p>导入 V2 后，管理页与 Python 客户端看到的是同一份数据：medical_kg_cn 有 4 类点、4 类边，共 360 个节点、680 条关系。REST 与 Bolt 分别读回全部字段，Bolt 另以只读方式重放了 152 条查询。</p>
+<div class="pair"><figure><img src="screenshots/v2/tugraph-login.png"><figcaption>图 5　管理页登录。使用 Bolt 协议，连接信息已遮盖。</figcaption></figure><figure><img src="screenshots/v2/tugraph-home.png"><figcaption>图 6　图项目页。medical_kg_cn 显示 4 类点、360 点，4 类边、680 边。</figcaption></figure></div>
+<div class="pair"><figure><img src="screenshots/v2/tugraph-query.png"><figcaption>图 7　语句查询。返回症状、来源编号与证据片段，12 条中取前 8 条。</figcaption></figure><figure><img src="screenshots/v2/tugraph-graph.png"><figcaption>图 8　图分析。返回 d、r、s 后，以高血压为中心的 12 条 HAS_SYMPTOM 边。</figcaption></figure></div>
+<figure class="mini"><img src="screenshots/v2/tugraph-bolt.png"><figcaption>图 9　连接自检。REST 读到 360 点、680 边；Bolt 7687 读回同一组数字并与 REST 比对。</figcaption></figure>
+</section>
+<section>
+<div class="num">02　图谱构建</div><h2>一条边需要哪些文本证据</h2>
+<p>输入为 Chinese Medical Dialogue Dataset 内科样例。CSV 用 GB18030 解码，抽取只读取 ask 和 answer。科室和标题不作为医学关系的依据。保留原始记录序号，便于从图中的 qa_id 返回对应问答。</p>
+<table><tr><th>处理环节</th><th>原版 V1</th><th>本地重建 V2</th></tr>
+<tr><td>输入记录</td><td>7,644</td><td>7,644</td></tr>
+<tr><td>问句不足 4 字或回答不足 20 字</td><td>7</td><td>7</td></tr>
+<tr><td>重复问答</td><td>396</td><td>398</td></tr>
+<tr><td>最终保留</td><td>7,241</td><td>7,239</td></tr></table>
+<p>先做 Unicode NFKC 规范化并清除空白。新版仅在去重键中忽略常见标点和大小写，额外识别两组重复项。证据截取仍保留清洗后文本的标点。</p>
+<h3>词典匹配和语境限制</h3>
+<p>匹配时优先采用最长词，把“测量血压”与“血压测量”归到同一检查项。原词典把“胃炎”合并到“慢性胃炎”，把“B 超”合并到“腹部 B 超”。原文没有给出这些限定时，新版保留一般名称。</p>
+<p>对多病叙述，先选最近的疾病，限制中间距离和分句数。单病叙述允许连续列举。否定、疑问、禁用和部分过敏语境触发过滤。提问侧只补充非疑问的症状陈述。所有主图关系均注明仅限对话情境。</p>
+<blockquote><b>一条可核查的边</b>　neike_01766 中有“糖尿病典型症状为多饮、多食、多尿、消瘦、疲乏无力”。规则识别疾病、症状和“典型症状”线索，生成（糖尿病，HAS_SYMPTOM，多饮）。共有 28 条不同对话支持这条边。</blockquote>
+<h3>两种抽取路线</h3>
+<p>原实验另用本地 Qwen 在同一批 100 条问答上提取实体和关系。规则产生 68 条边，大模型产生 223 条边。按词典约束融合后得到 84 条，其中 23 条由两种方法共同抽到。V2 主图使用可追踪的规则结果，保留模型输出用于对照。</p>
+</section>
+<section>
+<div class="num">02　图谱构建　 /　 质量检查</div><h2>更少的边，更明确的证据</h2>
+<p>新版按“起点、关系、终点”合并三元组，同一问答只计一次支持。图内保留代表性证据，独立证据表记录每次支持的编号、问答字段及字符起止位置。对 2,537 条证据逐条回查，全部能定位到清洗后的文本。</p>
+<table><tr><th>质量维度</th><th>检查内容</th><th>V2 结果</th></tr>
+<tr><td>结构</td><td>四类节点、四类关系，按类型读回</td><td>360 点 / 680 边</td></tr>
+<tr><td>证据</td><td>至少两条独立对话支持的边</td><td>273 / 680</td></tr>
+<tr><td>规范</td><td>重复三元组、自环</td><td>均为 0</td></tr>
+<tr><td>关系</td><td>AI 分层复核，文本支持</td><td>27 / 32</td></tr>
+<tr><td>溯源</td><td>能按区间回查的证据</td><td>2,537 / 2,537</td></tr>
+<tr><td>覆盖</td><td>有出边的疾病，孤立节点</td><td>76 / 115，100 个</td></tr></table>
+<h3>保守抽取付出的代价</h3>
+<p>原有 30 条标注中，13 条负例的三元组有 11 条在新版消失，同时 17 条正例中也有 6 条消失。不同版本可能保留不同证据，因此这组数字仅用于分析过滤影响。</p>
+<p>另按四类关系从每版各抽 8 条，混排后由 AI 判断文本是否支持三元组。旧版为 12/32，新版为 27/32。仍有把不同主语的描述连成一条边的情况。样本小且未经专家复核，不能外推为全图的医学准确率。</p>
+<table><tr><th>同一批 15 条参考标注</th><th>实体 F1</th><th>关系精确率</th><th>召回率</th><th>关系 F1</th></tr>
+<tr><td>原规则</td><td>0.981</td><td>0.933</td><td>0.933</td><td>0.933</td></tr>
+<tr><td>原 Qwen</td><td>0.603</td><td>0.214</td><td>0.400</td><td>0.279</td></tr>
+<tr><td>新规则，直接匹配</td><td>0.933</td><td>0.923</td><td>0.800</td><td>0.857</td></tr>
+<tr><td>新规则，映射回旧词表</td><td>0.981</td><td>1.000</td><td>0.867</td><td>0.929</td></tr></table>
+<p class="small">直接匹配把“干呕”和旧标注中的“呕吐”视为不同词。映射回旧词表只用于归因。15 条标注参与过开发，不能当作独立验收集。</p>
+</section>
+<section>
+<div class="num">03　基础 Text2Cypher</div><h2>从自然语言到有来源的回答</h2>
+<p>规则路线先链接实体，再判断方向、计数、交集或两跳意图。模型路线把问题和相应提示交给本地 Qwen。程序检查写入意图和多语句，模型对越界问题仍可能误答。列表按去重集合比较，计数按整数比较。</p>
+<h3>一次两跳查询</h3>
+<p>“肝硬化的并发症一般会出现哪些症状？”需要先查询相关疾病，再沿症状关系继续查找。直接读取肝硬化自身的症状会改变问题含义。</p>
+<pre>MATCH (d:Disease {name:"肝硬化"})-[:RELATED_DISEASE]-&gt;(m:Disease)
+      -[:HAS_SYMPTOM]-&gt;(x:Symptom)
+RETURN DISTINCT x.name AS answer ORDER BY answer LIMIT 50</pre>
+<figure><img src="screenshots/v2/qa.png"><figcaption>图 10　问答回放。选择“两跳”和 T126，可查看实际执行的 Cypher、返回集合，点击实体后继续查看关联。</figcaption></figure>
+<h3>交互式命令行</h3>
+<p>输入“糖尿病的症状有哪些？”后，程序返回 18 个关联实体并展示前 5 组证据。比如“多饮”的代表性来源是 neike_01766。查询“高血压应该挂哪个科室？”时，程序说明当前图未覆盖科室，无需执行数据库语句。</p>
+<p class="small">静态页面只回放实验记录。自由提问请使用 scripts/qa_cli.py。自动抽取的关联未经医学核验，不提供诊断或用药建议。</p>
+</section>
+<section>
+<div class="num">04　测试与对比</div><h2>能执行、答对和正确拒答是三件事</h2>
+<p>原实验包含 52 道正向、44 道反向、12 道计数、各 8 道共同症状、双症状和两跳问题，另有 18 道越界或写入请求。可查询题以标准 Cypher 的返回值为准。越界题必须明确拒答，生成语法错误不计分。</p>
+<table><tr><th>原 TuGraph 记录</th><th>旧计分</th><th>严格匹配</th><th>执行 / 132</th><th>拒答 / 18</th><th>中位耗时</th></tr>
+<tr><td>规则</td><td>136</td><td>136 / 150</td><td>120</td><td>18</td><td>0.033 s</td></tr>
+<tr><td>无 Schema</td><td>10</td><td>8 / 150</td><td>14</td><td>6</td><td>1.769 s</td></tr>
+<tr><td>有 Schema</td><td>19</td><td>8 / 150</td><td>19</td><td>4</td><td>2.425 s</td></tr>
+<tr><td>Schema + 示例</td><td>130</td><td>130 / 150</td><td>131</td><td>9</td><td>3.045 s</td></tr></table>
+<p>仅提供 Schema 时，有 11 道题因非法语句被拦截而误计为答对。严格复算后，增加 Schema 没有提高总分。提供具体查询示例后，模型更容易写出正确的标签、方向和返回格式。</p>
+<figure><img src="screenshots/v2/compare.png"><figcaption>图 11　T004 的四份历史输出。旧规则没识别“不舒服”，带示例的模型生成了可执行的症状查询。</figcaption></figure>
+<p class="small">T133 与一条示例逐字相同。去掉它后，四种方法按表中顺序分别为 135、8、7、130 题正确，分母为 149。其他同模板题仍有相似性。</p>
+</section>
+<section>
+<div class="num">04　测试与对比　 /　 本地重测</div><h2>同一组新问题，改变提示和实体写法</h2>
+<p>补充集由 8 道同义改写、8 道格式扰动、8 道模糊输入、10 道异常或越界输入、6 道两跳改写构成。标准查询独立编写。对 22 道可查题执行标准查询，另 18 道预期拒答。</p>
+<table><tr><th>V2 本地实测</th><th>同义</th><th>格式</th><th>模糊</th><th>异常</th><th>两跳</th><th>总计</th></tr>
+<tr><td>无 Schema</td><td>1</td><td>0</td><td>2</td><td>8</td><td>0</td><td>11 / 40</td></tr>
+<tr><td>有 Schema</td><td>0</td><td>0</td><td>0</td><td>8</td><td>0</td><td>8 / 40</td></tr>
+<tr><td>Schema + 13 例</td><td>3</td><td>6</td><td>2</td><td>8</td><td>5</td><td>24 / 40</td></tr>
+<tr><td>再做实体归一化</td><td>8</td><td>8</td><td>2</td><td>8</td><td>5</td><td>31 / 40</td></tr>
+<tr><td>新规则</td><td>6</td><td>8</td><td>8</td><td>10</td><td>6</td><td>38 / 40</td></tr></table>
+<p class="small">三组 Qwen2.5-3B-Instruct Q4_K_M 均在本机运行，温度 0。每组 5 题因空白、过长或写入意图被提前拦截，其余 35 题实际推理。计入生成与执行的中位耗时依次为 4.027、3.267、2.828 秒。</p>
+<h3>为什么实体归一化能多答对 7 题</h3>
+<p>“血压高有哪些不舒服”对应的查询路径正确，但模型将“血压高”直接作为名称，返回空集。只在实体类型一致且词典命中时替换查询字面量，便能匹配“高血压”。同一批输出中，5 道别名题和 2 道空格干扰题得到修复，原先正确的题没有退步。</p>
+<pre>原查询片段   (d:Disease {name: '血压高'})
+替换后片段   (d:Disease {name: "高血压"})</pre>
+<h3>为什么还要检查路径</h3>
+<p>在新图上重放旧规则得到 137/150。T132 要求两跳，旧规则只走一跳，恰好都返回空集。比较方向、关系序列、实体约束和计数标记后，旧规则只有 118/132 条路径匹配，新规则为 132/132。</p>
+<blockquote>本地规则查询的中位耗时为 0.544 ms，P95 为 1.048 ms，未计入建图与证据回查。新规则在已参与调试的 150 道题上全部通过，其中 7 道列表题的标准答案为空。补充集里的“哪些信号”和“是什么感觉”仍未命中。更适合用 38/40 描述这组新输入下的表现。</blockquote>
+</section>
+<section>
+<div class="num">05　复现与展示</div><h2>复现一次查询，检查它的依据</h2>
+<figure class="wide"><img src="screenshots/v2/graph.png"><figcaption>图 12　知识图谱页。选中糖尿病，按症状过滤，右侧可查看每条关系的方向、支持次数和示例编号。</figcaption></figure>
+<h3>无需联网的演示</h3>
+<p>解压后打开 docs/site/index.html。在实体检索页输入“糖尿病”，进入图谱查看邻居。在问答回放中选择 T126，再到方法对比页检查同一题的四份历史输出。评测页按版本列出结果。</p>
+<h3>本地复核</h3>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/local_run.py
+python scripts/qa_cli.py --local -q "糖尿病的症状有哪些？"</pre>
+<p>复核流程从原始 CSV 重建图谱，读回标准查询，重放保存的模型输出并运行测试。重新推理需要独立的本地模型文件，具体步骤见项目 README。模型、凭据和虚拟环境均不进入交付包。</p>
+<p class="small">数据来源　Toyhom/Chinese-medical-dialogue-data，内科问答样例。模型来源　Qwen/Qwen2.5-3B-Instruct-GGUF。历史数据来自项目原始提交 042380ef。V2 已写入 TuGraph，网页为离线演示。</p>
+</section>
+<script>
+document.querySelectorAll('section').forEach((p,i)=>p.insertAdjacentHTML('beforeend','<header><b>专业综合实践</b><span>医疗知识图谱对话系统</span></header><footer><span>实验三　 /　课程实验报告</span><b>0'+(i+1)+'　/　09</b></footer>'))
+</script></html>

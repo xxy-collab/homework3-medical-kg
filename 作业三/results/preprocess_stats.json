@@ -1,0 +1,20 @@
+{
+  "raw_rows": 7644,
+  "empty_rows": 0,
+  "short_answer": 7,
+  "duplicate": 396,
+  "kept": 7241,
+  "sample_size": 200,
+  "seed": 20261224,
+  "avg_ask_len": 58.2,
+  "avg_answer_len": 155.0,
+  "source": "Chinese Medical Dialogue Dataset (Tianchi, 内科样例 7644 条)",
+  "used_fields_for_graph": [
+    "ask",
+    "answer"
+  ],
+  "unused_metadata_fields": [
+    "department",
+    "title"
+  ]
+}

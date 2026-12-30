@@ -1,0 +1,22 @@
+01  清洗与建图
+原始 7644　短文本 7　去重 398　保留 7239
+360 个节点，680 条关系，2537 条证据
+Disease 115  Symptom 92  Drug 105  Examination 48
+HAS_SYMPTOM 338  USES_DRUG 183  RECOMMENDS_EXAM 93  RELATED_DISEASE 66
+02  标准查询与证据
+7 项标准查询有返回值。语料示例按 qa_id 回查。
+糖尿病 HAS_SYMPTOM 多饮 neike_01766 支持对话 28
+糖尿病典型症状为多饮、多食、多尿、消瘦、疲乏无力
+03  原始记录核对
+rule 136 / 150　严格复算 136 / 150
+llm_no_schema 10 / 150　严格复算 8 / 150
+llm_schema 19 / 150　严格复算 8 / 150
+llm_schema_fewshot 130 / 150　严格复算 130 / 150
+04  本地回归与补充测试
+V2_new 150 / 150
+extra_predictions 38 / 40
+fresh_llm_no_schema 11 / 40
+fresh_llm_schema 8 / 40
+fresh_llm_schema_fewshot 24 / 40
+binding 31 / 40
+记录核对通过。以上为本地验证，不反映云端实时状态。

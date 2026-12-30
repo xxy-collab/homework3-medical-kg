@@ -1,0 +1,234 @@
+[
+  {
+    "question": "高血压有哪些症状？",
+    "cypher": "MATCH (d:Disease {name:'高血压'})-[:HAS_SYMPTOM]->(s:Symptom) RETURN s.name ORDER BY s.name LIMIT 50",
+    "rows": [
+      [
+        "乏力"
+      ],
+      [
+        "头晕"
+      ],
+      [
+        "头晕头痛"
+      ],
+      [
+        "头痛"
+      ],
+      [
+        "干呕"
+      ],
+      [
+        "心悸"
+      ],
+      [
+        "恶心"
+      ],
+      [
+        "意识障碍"
+      ],
+      [
+        "气短"
+      ],
+      [
+        "水肿"
+      ],
+      [
+        "胸闷"
+      ],
+      [
+        "记忆力下降"
+      ]
+    ]
+  },
+  {
+    "question": "哪些疾病会出现头晕？",
+    "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:'头晕'}) RETURN d.name ORDER BY d.name LIMIT 50",
+    "rows": [
+      [
+        "乙肝"
+      ],
+      [
+        "感冒"
+      ],
+      [
+        "癫痫"
+      ],
+      [
+        "糖尿病"
+      ],
+      [
+        "肝硬化"
+      ],
+      [
+        "胃炎"
+      ],
+      [
+        "脑供血不足"
+      ],
+      [
+        "脑梗死"
+      ],
+      [
+        "贫血"
+      ],
+      [
+        "酒精肝"
+      ],
+      [
+        "颈椎病"
+      ],
+      [
+        "高血压"
+      ],
+      [
+        "高血脂"
+      ]
+    ]
+  },
+  {
+    "question": "糖尿病常用药物？",
+    "cypher": "MATCH (d:Disease {name:'糖尿病'})-[:USES_DRUG]->(x:Drug) RETURN x.name ORDER BY x.name LIMIT 50",
+    "rows": [
+      [
+        "中药"
+      ],
+      [
+        "二甲双胍"
+      ],
+      [
+        "他汀"
+      ],
+      [
+        "抗生素"
+      ],
+      [
+        "格列齐特"
+      ],
+      [
+        "瑞格列奈"
+      ],
+      [
+        "碳酸钙"
+      ],
+      [
+        "维生素"
+      ],
+      [
+        "胰岛素"
+      ],
+      [
+        "通便药"
+      ],
+      [
+        "降压药"
+      ],
+      [
+        "降糖药"
+      ]
+    ]
+  },
+  {
+    "question": "乙肝需要做哪些检查？",
+    "cypher": "MATCH (d:Disease {name:'乙肝'})-[:RECOMMENDS_EXAM]->(e:Examination) RETURN e.name ORDER BY e.name LIMIT 50",
+    "rows": [
+      [
+        "B超"
+      ],
+      [
+        "HBV-DNA"
+      ],
+      [
+        "乙肝两对半"
+      ],
+      [
+        "彩超"
+      ],
+      [
+        "肝功能"
+      ],
+      [
+        "肝穿刺"
+      ],
+      [
+        "腹部B超"
+      ],
+      [
+        "血常规"
+      ]
+    ]
+  },
+  {
+    "question": "高血压的相关疾病/并发症？",
+    "cypher": "MATCH (d:Disease {name:'高血压'})-[:RELATED_DISEASE]->(m:Disease) RETURN m.name ORDER BY m.name LIMIT 50",
+    "rows": [
+      [
+        "心衰"
+      ],
+      [
+        "痛风"
+      ],
+      [
+        "糖尿病"
+      ],
+      [
+        "肾功能不全"
+      ],
+      [
+        "胃溃疡"
+      ],
+      [
+        "脑供血不足"
+      ],
+      [
+        "脑出血"
+      ],
+      [
+        "脑梗死"
+      ],
+      [
+        "高血脂"
+      ]
+    ]
+  },
+  {
+    "question": "乙肝→症状（带证据溯源）",
+    "cypher": "MATCH (d:Disease {name:'乙肝'})-[r:HAS_SYMPTOM]->(s:Symptom) RETURN s.name, r.qa_id, r.evidence LIMIT 5",
+    "rows": [
+      [
+        "乏力",
+        "neike_04238",
+        "我们相信:大三阳会有乏力、食欲不振或恶心干呕等消化道"
+      ],
+      [
+        "关节痛",
+        "neike_04637",
+        "偶尔,特别是乙肝病人可再次出现关节痛和风疹"
+      ],
+      [
+        "口干",
+        "neike_03728",
+        "如果小三阳患者再次出现口干口苦、牙龈肿痛破皮、夜间难眠、大"
+      ],
+      [
+        "呕吐",
+        "neike_02853",
+        "二、有明显乙肝大三阳继续恶化的表现出症状的,如疲倦、食欲不振、恶心干呕、肝区疼痛、腹痛、恶心呕吐、肝区不适、黄疸、低热、肝掌"
+      ],
+      [
+        "呕血",
+        "neike_02953",
+        "40岁,此前是乙肝大三阳,此次再次出现呕血症状"
+      ]
+    ]
+  },
+  {
+    "question": "节点/关系总量",
+    "cypher": "MATCH (n) RETURN count(n)",
+    "rows": [
+      [
+        360
+      ]
+    ]
+  }
+]

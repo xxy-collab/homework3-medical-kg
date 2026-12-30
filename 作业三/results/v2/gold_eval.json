@@ -1,0 +1,188 @@
+{
+  "method": "v2",
+  "dialogues": 15,
+  "entity": {
+    "precision": 0.9423,
+    "recall": 0.9245,
+    "f1": 0.9333,
+    "tp": 49,
+    "fp": 3,
+    "fn": 4
+  },
+  "relation": {
+    "precision": 0.9231,
+    "recall": 0.8,
+    "f1": 0.8571,
+    "tp": 12,
+    "fp": 1,
+    "fn": 3
+  },
+  "entity_by_type": {
+    "Disease": {
+      "precision": 0.9524,
+      "recall": 0.9091,
+      "f1": 0.9302,
+      "tp": 20,
+      "fp": 1,
+      "fn": 2
+    },
+    "Symptom": {
+      "precision": 0.9286,
+      "recall": 0.9286,
+      "f1": 0.9286,
+      "tp": 13,
+      "fp": 1,
+      "fn": 1
+    },
+    "Drug": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "Examination": {
+      "precision": 0.8571,
+      "recall": 0.8571,
+      "f1": 0.8571,
+      "tp": 6,
+      "fp": 1,
+      "fn": 1
+    }
+  },
+  "relation_by_type": {
+    "HAS_SYMPTOM": {
+      "precision": 0.8333,
+      "recall": 0.7143,
+      "f1": 0.7692,
+      "tp": 5,
+      "fp": 1,
+      "fn": 2
+    },
+    "USES_DRUG": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "RECOMMENDS_EXAM": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "RELATED_DISEASE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "errors": [
+    {
+      "sample_id": "S005",
+      "qa_id": "neike_04274",
+      "entity_missing": [
+        [
+          "Disease",
+          "戊肝"
+        ]
+      ],
+      "entity_extra": [],
+      "relation_missing": [
+        [
+          "乙肝",
+          "RECOMMENDS_EXAM",
+          "乙肝两对半"
+        ]
+      ],
+      "relation_extra": []
+    },
+    {
+      "sample_id": "S010",
+      "qa_id": "neike_02716",
+      "entity_missing": [],
+      "entity_extra": [],
+      "relation_missing": [
+        [
+          "糖尿病",
+          "HAS_SYMPTOM",
+          "视物模糊"
+        ]
+      ],
+      "relation_extra": []
+    },
+    {
+      "sample_id": "S011",
+      "qa_id": "neike_07420",
+      "entity_missing": [
+        [
+          "Disease",
+          "慢性胃炎"
+        ],
+        [
+          "Symptom",
+          "嗳气"
+        ]
+      ],
+      "entity_extra": [
+        [
+          "Disease",
+          "胃炎"
+        ]
+      ],
+      "relation_missing": [],
+      "relation_extra": []
+    },
+    {
+      "sample_id": "S013",
+      "qa_id": "neike_06410",
+      "entity_missing": [],
+      "entity_extra": [
+        [
+          "Symptom",
+          "干呕"
+        ]
+      ],
+      "relation_missing": [
+        [
+          "急性肠胃炎",
+          "HAS_SYMPTOM",
+          "呕吐"
+        ]
+      ],
+      "relation_extra": [
+        [
+          "急性肠胃炎",
+          "HAS_SYMPTOM",
+          "干呕"
+        ]
+      ]
+    },
+    {
+      "sample_id": "S014",
+      "qa_id": "neike_04479",
+      "entity_missing": [
+        [
+          "Examination",
+          "腹部B超"
+        ]
+      ],
+      "entity_extra": [
+        [
+          "Examination",
+          "B超"
+        ]
+      ],
+      "relation_missing": [],
+      "relation_extra": []
+    }
+  ]
+}

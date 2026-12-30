@@ -1,0 +1,137 @@
+{
+  "graph": "medical_kg_cn",
+  "version": "V2",
+  "counts": {
+    "Disease": 115,
+    "Symptom": 92,
+    "Drug": 105,
+    "Examination": 48
+  },
+  "relations": {
+    "HAS_SYMPTOM": 338,
+    "USES_DRUG": 183,
+    "RECOMMENDS_EXAM": 93,
+    "RELATED_DISEASE": 66
+  },
+  "sha256": {
+    "nodes.csv": "224a5e26ffe3b30a80c4735cbac0e9933b273c5b84c043fbaf62d8fb8161f25d",
+    "edges.csv": "d2c114132861d860df15192e3e2c9201ddcf0189b58c3b011259977eaea8911a",
+    "sources.jsonl": "3b06f5ab03b3b32266c221b34a946bfc530e77e25ad7d9129f8f7a4935f75e17"
+  },
+  "rest": {
+    "nodes": 360,
+    "edges": 680,
+    "source_refs": 2537,
+    "all_fields_match": true,
+    "checks": [
+      {
+        "name": "高血压有哪些症状？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:HAS_SYMPTOM]->(s:Symptom) RETURN s.name ORDER BY s.name LIMIT 50",
+        "matches": true,
+        "n": 12
+      },
+      {
+        "name": "哪些疾病会出现头晕？",
+        "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:'头晕'}) RETURN d.name ORDER BY d.name LIMIT 50",
+        "matches": true,
+        "n": 13
+      },
+      {
+        "name": "糖尿病常用药物？",
+        "cypher": "MATCH (d:Disease {name:'糖尿病'})-[:USES_DRUG]->(x:Drug) RETURN x.name ORDER BY x.name LIMIT 50",
+        "matches": true,
+        "n": 12
+      },
+      {
+        "name": "乙肝需要做哪些检查？",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[:RECOMMENDS_EXAM]->(e:Examination) RETURN e.name ORDER BY e.name LIMIT 50",
+        "matches": true,
+        "n": 8
+      },
+      {
+        "name": "高血压的相关疾病/并发症？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:RELATED_DISEASE]->(m:Disease) RETURN m.name ORDER BY m.name LIMIT 50",
+        "matches": true,
+        "n": 9
+      },
+      {
+        "name": "乙肝→症状（带证据溯源）",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[r:HAS_SYMPTOM]->(s:Symptom) RETURN s.name, r.qa_id, r.evidence ORDER BY s.name LIMIT 5",
+        "matches": true,
+        "n": 5
+      },
+      {
+        "name": "节点/关系总量",
+        "cypher": "MATCH (n) RETURN count(n)",
+        "matches": true,
+        "n": 1
+      }
+    ],
+    "passed": true
+  },
+  "bolt": {
+    "nodes": 360,
+    "edges": 680,
+    "source_refs": 2537,
+    "all_fields_match": true,
+    "checks": [
+      {
+        "name": "高血压有哪些症状？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:HAS_SYMPTOM]->(s:Symptom) RETURN s.name ORDER BY s.name LIMIT 50",
+        "matches": true,
+        "n": 12
+      },
+      {
+        "name": "哪些疾病会出现头晕？",
+        "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:'头晕'}) RETURN d.name ORDER BY d.name LIMIT 50",
+        "matches": true,
+        "n": 13
+      },
+      {
+        "name": "糖尿病常用药物？",
+        "cypher": "MATCH (d:Disease {name:'糖尿病'})-[:USES_DRUG]->(x:Drug) RETURN x.name ORDER BY x.name LIMIT 50",
+        "matches": true,
+        "n": 12
+      },
+      {
+        "name": "乙肝需要做哪些检查？",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[:RECOMMENDS_EXAM]->(e:Examination) RETURN e.name ORDER BY e.name LIMIT 50",
+        "matches": true,
+        "n": 8
+      },
+      {
+        "name": "高血压的相关疾病/并发症？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:RELATED_DISEASE]->(m:Disease) RETURN m.name ORDER BY m.name LIMIT 50",
+        "matches": true,
+        "n": 9
+      },
+      {
+        "name": "乙肝→症状（带证据溯源）",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[r:HAS_SYMPTOM]->(s:Symptom) RETURN s.name, r.qa_id, r.evidence ORDER BY s.name LIMIT 5",
+        "matches": true,
+        "n": 5
+      },
+      {
+        "name": "节点/关系总量",
+        "cypher": "MATCH (n) RETURN count(n)",
+        "matches": true,
+        "n": 1
+      }
+    ],
+    "passed": true
+  },
+  "bolt_replay": {
+    "V2_new": {
+      "queries": 132,
+      "matched": 132,
+      "failed": []
+    },
+    "extra_predictions": {
+      "queries": 20,
+      "matched": 20,
+      "failed": []
+    }
+  },
+  "checked_at": "2026-12-30T02:54:09+08:00",
+  "passed": true
+}

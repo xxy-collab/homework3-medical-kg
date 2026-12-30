@@ -1,0 +1,460 @@
+{
+  "shot_overlap": [
+    "T133"
+  ],
+  "V1": {
+    "nodes": {
+      "Disease": 113,
+      "Symptom": 75,
+      "Drug": 105,
+      "Examination": 45
+    },
+    "relations": {
+      "HAS_SYMPTOM": 616,
+      "USES_DRUG": 411,
+      "RECOMMENDS_EXAM": 262,
+      "RELATED_DISEASE": 79
+    },
+    "same_as_original": 150,
+    "rule": {
+      "total": 150,
+      "correct": 136,
+      "executed": 120,
+      "supported": 132,
+      "empty_lists": 0,
+      "median_ms": 0.55,
+      "p95_ms": 1.039,
+      "by_category": {
+        "forward": [
+          46,
+          52
+        ],
+        "reverse": [
+          42,
+          44
+        ],
+        "count": [
+          10,
+          12
+        ],
+        "common": [
+          6,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          6,
+          8
+        ],
+        "unsupported": [
+          18,
+          18
+        ]
+      }
+    },
+    "llm_no_schema": {
+      "total": 150,
+      "correct": 8,
+      "executed": 10,
+      "supported": 132,
+      "empty_lists": 0,
+      "median_ms": 0.177,
+      "p95_ms": 1.27,
+      "by_category": {
+        "forward": [
+          0,
+          52
+        ],
+        "reverse": [
+          2,
+          44
+        ],
+        "count": [
+          0,
+          12
+        ],
+        "common": [
+          0,
+          8
+        ],
+        "two_symptoms": [
+          0,
+          8
+        ],
+        "multihop": [
+          0,
+          8
+        ],
+        "unsupported": [
+          6,
+          18
+        ]
+      }
+    },
+    "llm_schema": {
+      "total": 150,
+      "correct": 8,
+      "executed": 15,
+      "supported": 132,
+      "empty_lists": 0,
+      "median_ms": 0.036,
+      "p95_ms": 0.453,
+      "by_category": {
+        "forward": [
+          3,
+          52
+        ],
+        "reverse": [
+          1,
+          44
+        ],
+        "count": [
+          0,
+          12
+        ],
+        "common": [
+          0,
+          8
+        ],
+        "two_symptoms": [
+          0,
+          8
+        ],
+        "multihop": [
+          0,
+          8
+        ],
+        "unsupported": [
+          4,
+          18
+        ]
+      }
+    },
+    "llm_schema_fewshot": {
+      "total": 150,
+      "correct": 130,
+      "executed": 131,
+      "supported": 132,
+      "empty_lists": 0,
+      "median_ms": 0.533,
+      "p95_ms": 1.066,
+      "by_category": {
+        "forward": [
+          50,
+          52
+        ],
+        "reverse": [
+          38,
+          44
+        ],
+        "count": [
+          12,
+          12
+        ],
+        "common": [
+          7,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          6,
+          8
+        ],
+        "unsupported": [
+          9,
+          18
+        ]
+      }
+    },
+    "new": {
+      "total": 150,
+      "correct": 150,
+      "executed": 132,
+      "supported": 132,
+      "empty_lists": 0,
+      "median_ms": 0.575,
+      "p95_ms": 1.055,
+      "by_category": {
+        "forward": [
+          52,
+          52
+        ],
+        "reverse": [
+          44,
+          44
+        ],
+        "count": [
+          12,
+          12
+        ],
+        "common": [
+          8,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          8,
+          8
+        ],
+        "unsupported": [
+          18,
+          18
+        ]
+      }
+    }
+  },
+  "V2": {
+    "nodes": {
+      "Disease": 115,
+      "Symptom": 92,
+      "Drug": 105,
+      "Examination": 48
+    },
+    "relations": {
+      "HAS_SYMPTOM": 338,
+      "USES_DRUG": 183,
+      "RECOMMENDS_EXAM": 93,
+      "RELATED_DISEASE": 66
+    },
+    "same_as_original": 19,
+    "rule": {
+      "total": 150,
+      "correct": 137,
+      "executed": 120,
+      "supported": 132,
+      "empty_lists": 7,
+      "median_ms": 0.502,
+      "p95_ms": 1.021,
+      "by_category": {
+        "forward": [
+          46,
+          52
+        ],
+        "reverse": [
+          42,
+          44
+        ],
+        "count": [
+          10,
+          12
+        ],
+        "common": [
+          6,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          7,
+          8
+        ],
+        "unsupported": [
+          18,
+          18
+        ]
+      }
+    },
+    "llm_no_schema": {
+      "total": 150,
+      "correct": 6,
+      "executed": 10,
+      "supported": 132,
+      "empty_lists": 7,
+      "median_ms": 0.167,
+      "p95_ms": 0.391,
+      "by_category": {
+        "forward": [
+          0,
+          52
+        ],
+        "reverse": [
+          0,
+          44
+        ],
+        "count": [
+          0,
+          12
+        ],
+        "common": [
+          0,
+          8
+        ],
+        "two_symptoms": [
+          0,
+          8
+        ],
+        "multihop": [
+          0,
+          8
+        ],
+        "unsupported": [
+          6,
+          18
+        ]
+      }
+    },
+    "llm_schema": {
+      "total": 150,
+      "correct": 8,
+      "executed": 15,
+      "supported": 132,
+      "empty_lists": 7,
+      "median_ms": 0.037,
+      "p95_ms": 0.45,
+      "by_category": {
+        "forward": [
+          3,
+          52
+        ],
+        "reverse": [
+          1,
+          44
+        ],
+        "count": [
+          0,
+          12
+        ],
+        "common": [
+          0,
+          8
+        ],
+        "two_symptoms": [
+          0,
+          8
+        ],
+        "multihop": [
+          0,
+          8
+        ],
+        "unsupported": [
+          4,
+          18
+        ]
+      }
+    },
+    "llm_schema_fewshot": {
+      "total": 150,
+      "correct": 130,
+      "executed": 131,
+      "supported": 132,
+      "empty_lists": 7,
+      "median_ms": 0.545,
+      "p95_ms": 1.042,
+      "by_category": {
+        "forward": [
+          50,
+          52
+        ],
+        "reverse": [
+          38,
+          44
+        ],
+        "count": [
+          12,
+          12
+        ],
+        "common": [
+          7,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          6,
+          8
+        ],
+        "unsupported": [
+          9,
+          18
+        ]
+      }
+    },
+    "new": {
+      "total": 150,
+      "correct": 150,
+      "executed": 132,
+      "supported": 132,
+      "empty_lists": 7,
+      "median_ms": 0.544,
+      "p95_ms": 1.048,
+      "by_category": {
+        "forward": [
+          52,
+          52
+        ],
+        "reverse": [
+          44,
+          44
+        ],
+        "count": [
+          12,
+          12
+        ],
+        "common": [
+          8,
+          8
+        ],
+        "two_symptoms": [
+          8,
+          8
+        ],
+        "multihop": [
+          8,
+          8
+        ],
+        "unsupported": [
+          18,
+          18
+        ]
+      }
+    },
+    "extra": {
+      "total": 40,
+      "correct": 38,
+      "executed": 20,
+      "supported": 22,
+      "empty_lists": 2,
+      "median_ms": 0.264,
+      "p95_ms": 0.953,
+      "by_category": {
+        "同义改写": [
+          6,
+          8
+        ],
+        "格式扰动": [
+          8,
+          8
+        ],
+        "模糊输入": [
+          8,
+          8
+        ],
+        "异常或越界": [
+          10,
+          10
+        ],
+        "多跳改写": [
+          6,
+          6
+        ]
+      }
+    },
+    "proof_coverage": [
+      125,
+      125
+    ]
+  }
+}

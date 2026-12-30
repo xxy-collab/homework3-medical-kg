@@ -1,0 +1,62 @@
+{
+  "V1_rule": {
+    "total": 132,
+    "matched": 118,
+    "mismatch": [
+      "T004",
+      "T009",
+      "T043",
+      "T044",
+      "T048",
+      "T049",
+      "T089",
+      "T094",
+      "T105",
+      "T108",
+      "T111",
+      "T114",
+      "T128",
+      "T132"
+    ],
+    "same_answer_different_path": [],
+    "nonempty_lists": 120
+  },
+  "V1_new": {
+    "total": 132,
+    "matched": 132,
+    "mismatch": [],
+    "same_answer_different_path": [],
+    "nonempty_lists": 120
+  },
+  "V2_rule": {
+    "total": 132,
+    "matched": 118,
+    "mismatch": [
+      "T004",
+      "T009",
+      "T043",
+      "T044",
+      "T048",
+      "T049",
+      "T089",
+      "T094",
+      "T105",
+      "T108",
+      "T111",
+      "T114",
+      "T128",
+      "T132"
+    ],
+    "same_answer_different_path": [
+      "T132"
+    ],
+    "nonempty_lists": 113
+  },
+  "V2_new": {
+    "total": 132,
+    "matched": 132,
+    "mismatch": [],
+    "same_answer_different_path": [],
+    "nonempty_lists": 113
+  }
+}

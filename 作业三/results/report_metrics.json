@@ -1,0 +1,1542 @@
+{
+  "preprocess": {
+    "raw_rows": 7644,
+    "empty_rows": 0,
+    "short_answer": 7,
+    "duplicate": 396,
+    "kept": 7241,
+    "sample_size": 200,
+    "seed": 20261224,
+    "avg_ask_len": 58.2,
+    "avg_answer_len": 155.0,
+    "source": "Chinese Medical Dialogue Dataset (Tianchi, 内科样例 7644 条)",
+    "used_fields_for_graph": [
+      "ask",
+      "answer"
+    ],
+    "unused_metadata_fields": [
+      "department",
+      "title"
+    ]
+  },
+  "rule_extraction": {
+    "dialogues": 200,
+    "entities": 660,
+    "relations": 166,
+    "entity_by_type": {
+      "Disease": 298,
+      "Drug": 89,
+      "Symptom": 145,
+      "Examination": 128
+    },
+    "relation_by_type": {
+      "USES_DRUG": 65,
+      "HAS_SYMPTOM": 51,
+      "RECOMMENDS_EXAM": 48,
+      "RELATED_DISEASE": 2
+    }
+  },
+  "llm_extraction": {
+    "dialogues": 100,
+    "parse_ok": 89,
+    "entities": 487,
+    "relations": 234,
+    "entity_by_type": {
+      "Disease": 169,
+      "Examination": 93,
+      "Drug": 74,
+      "Symptom": 151
+    },
+    "relation_by_type": {
+      "RECOMMENDS_EXAM": 78,
+      "USES_DRUG": 42,
+      "HAS_SYMPTOM": 110,
+      "RELATED_DISEASE": 4
+    },
+    "avg_seconds": 16.79
+  },
+  "connection": {
+    "rest_login_ok": true,
+    "login_ms": 81.4,
+    "target_graph": "medical_kg_cn",
+    "graph_exists": true,
+    "rest_return_1": 1,
+    "graph_stats": {
+      "nodes": {
+        "Disease": 113,
+        "Symptom": 75,
+        "Drug": 105,
+        "Examination": 45
+      },
+      "relations": {
+        "HAS_SYMPTOM": 616,
+        "USES_DRUG": 411,
+        "RECOMMENDS_EXAM": 262,
+        "RELATED_DISEASE": 79
+      },
+      "total_nodes": 338,
+      "total_edges": 1368
+    },
+    "bolt_ok": true,
+    "bolt_message": "Bolt 7687 连接成功，RETURN 1 校验通过",
+    "checked_at": "2026-12-25 00:23:26"
+  },
+  "graph_rule": {
+    "rule_dialogues": 7241,
+    "llm_dialogues": 0,
+    "llm_strict": false,
+    "nodes": 338,
+    "edges": 1368,
+    "nodes_by_type": {
+      "Disease": 113,
+      "Drug": 105,
+      "Examination": 45,
+      "Symptom": 75
+    },
+    "edges_by_relation": {
+      "HAS_SYMPTOM": 616,
+      "RECOMMENDS_EXAM": 262,
+      "RELATED_DISEASE": 79,
+      "USES_DRUG": 411
+    },
+    "edges_by_method": {
+      "rule": 1368
+    },
+    "avg_support": 4.442
+  },
+  "quality_rule": {
+    "graph": "medical_kg_cn",
+    "all_checks_pass": true,
+    "checks": {
+      "node_counts_match": true,
+      "edge_counts_match": true,
+      "node_count_total": 338,
+      "edge_count_total": 1368,
+      "nodes_by_type": {
+        "Disease": 113,
+        "Symptom": 75,
+        "Drug": 105,
+        "Examination": 45
+      },
+      "edges_by_relation": {
+        "HAS_SYMPTOM": 616,
+        "USES_DRUG": 411,
+        "RECOMMENDS_EXAM": 262,
+        "RELATED_DISEASE": 79
+      },
+      "duplicate_nodes": 0,
+      "duplicate_edges": 0,
+      "nodes_match_local": true,
+      "edges_match_local": true,
+      "schema_labels_ok": true,
+      "schema_violations": 0,
+      "property_missing": {
+        "name": 0,
+        "qa_id": 0,
+        "evidence": 0,
+        "scope": 0,
+        "method": 0,
+        "support": 0
+      },
+      "mention_count_missing": 0,
+      "traceable_edges": 1368,
+      "traceability_rate": 1.0,
+      "bad_trace_examples": [],
+      "sample_queries_ok": 7,
+      "sample_queries_total": 7,
+      "corpus_coverage": {
+        "dialogues": 7241,
+        "dialogues_with_relation": 699
+      }
+    },
+    "quality": {
+      "S_structure": 1.0,
+      "C_evidence": 1.0,
+      "N_normalization": 1.0,
+      "R_relation_validity": 0.5667,
+      "T_traceability": 1.0,
+      "V_coverage": 0.8319,
+      "weights": {
+        "S": 0.15,
+        "C": 0.15,
+        "N": 0.2,
+        "R": 0.25,
+        "T": 0.15,
+        "V": 0.1
+      },
+      "Q_total": 0.8749,
+      "R_detail": {
+        "sample_size": 30,
+        "correct": 17,
+        "precision": 0.5666666666666667
+      },
+      "coverage_detail": {
+        "disease_nodes": 113,
+        "diseases_with_relations": 94
+      }
+    },
+    "sample_queries": [
+      {
+        "question": "高血压有哪些症状？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:HAS_SYMPTOM]->(s:Symptom) RETURN s.name ORDER BY s.name LIMIT 50",
+        "rows": [
+          [
+            "乏力"
+          ],
+          [
+            "反酸"
+          ],
+          [
+            "口干"
+          ],
+          [
+            "口臭"
+          ],
+          [
+            "呕吐"
+          ]
+        ],
+        "row_count": 33,
+        "ok": true
+      },
+      {
+        "question": "哪些疾病会出现头晕？",
+        "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:'头晕'}) RETURN d.name ORDER BY d.name LIMIT 50",
+        "rows": [
+          [
+            "丙肝"
+          ],
+          [
+            "乙肝"
+          ],
+          [
+            "冠心病心绞痛"
+          ],
+          [
+            "感冒"
+          ],
+          [
+            "慢性胃炎"
+          ]
+        ],
+        "row_count": 19,
+        "ok": true
+      },
+      {
+        "question": "糖尿病常用药物？",
+        "cypher": "MATCH (d:Disease {name:'糖尿病'})-[:USES_DRUG]->(x:Drug) RETURN x.name ORDER BY x.name LIMIT 50",
+        "rows": [
+          [
+            "中药"
+          ],
+          [
+            "二甲双胍"
+          ],
+          [
+            "他汀"
+          ],
+          [
+            "厄贝沙坦"
+          ],
+          [
+            "抗生素"
+          ]
+        ],
+        "row_count": 19,
+        "ok": true
+      },
+      {
+        "question": "乙肝需要做哪些检查？",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[:RECOMMENDS_EXAM]->(e:Examination) RETURN e.name ORDER BY e.name LIMIT 50",
+        "rows": [
+          [
+            "HBV-DNA"
+          ],
+          [
+            "丙肝RNA"
+          ],
+          [
+            "乙肝两对半"
+          ],
+          [
+            "凝血功能"
+          ],
+          [
+            "尿常规"
+          ]
+        ],
+        "row_count": 14,
+        "ok": true
+      },
+      {
+        "question": "高血压的相关疾病/并发症？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:RELATED_DISEASE]->(m:Disease) RETURN m.name ORDER BY m.name LIMIT 50",
+        "rows": [
+          [
+            "冠心病"
+          ],
+          [
+            "心肌梗死"
+          ],
+          [
+            "痛风"
+          ],
+          [
+            "糖尿病"
+          ],
+          [
+            "肾功能不全"
+          ]
+        ],
+        "row_count": 11,
+        "ok": true
+      },
+      {
+        "question": "乙肝→症状（带证据溯源）",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[r:HAS_SYMPTOM]->(s:Symptom) RETURN s.name, r.qa_id, r.evidence LIMIT 5",
+        "rows": [
+          [
+            "乏力",
+            "neike_01321",
+            "慢性乙肝是乙肝病毒传染引发的传染病,可以通过血液和体液散播,轻度乙肝没临床表现,重度伴肝脏损害时可以再次出现乏力纳差皮肤黄染等表现出"
+          ],
+          [
+            "关节痛",
+            "neike_04600",
+            "你好急性乙肝分成黄疸型乙肝和无黄疸型乙肝,黄疸型乙肝症状,在临床诊断中分成前期跟恢复期,病程大概有两个到四个月的时间,乙肝症状在前期的时候多表现出有胃肠道症状,如厌油、食欲减退、恶心、干呕、腹痛、乏力等,部分患者有低热或伴血清病样症状,如关节痛、荨麻疹、血管神经性水肿、皮疹等"
+          ],
+          [
+            "反酸",
+            "neike_04144",
+            "你讲述情况有乙肝小三阳十多年了,烧心,口苦反酸的情况也是十多年了,特别是晩上睡午觉后,症状明显"
+          ],
+          [
+            "发热",
+            "neike_02324",
+            "打完乙肝疫苗,过了24小时才发烧,且返复发烧,身上也再次出现红疱"
+          ],
+          [
+            "口干",
+            "neike_03107",
+            "母亲,58岁,心瓣置换术后7年,终身服食华法林钠片,胆切除12年,高血压服食拜新同每日一片,小三阳10年,肝功一直正常,前几天突然查出来转氨酶两项都在60,70,DNA拷贝10的5次方,伴发口苦,胃部不适,恶心症状,其他肝功均正常,B超体现肝实质弥漫性受损,要用抗病毒药物么"
+          ]
+        ],
+        "row_count": 5,
+        "ok": true
+      },
+      {
+        "question": "节点/关系总量",
+        "cypher": "MATCH (n) RETURN count(n)",
+        "rows": [
+          [
+            338
+          ]
+        ],
+        "row_count": 1,
+        "ok": true
+      }
+    ]
+  },
+  "graph_llm": {
+    "rule_dialogues": 7241,
+    "llm_dialogues": 100,
+    "llm_strict": true,
+    "nodes": 338,
+    "edges": 1370,
+    "nodes_by_type": {
+      "Disease": 113,
+      "Drug": 105,
+      "Examination": 45,
+      "Symptom": 75
+    },
+    "edges_by_relation": {
+      "HAS_SYMPTOM": 618,
+      "RECOMMENDS_EXAM": 262,
+      "RELATED_DISEASE": 79,
+      "USES_DRUG": 411
+    },
+    "edges_by_method": {
+      "rule": 1331,
+      "rule+llm": 37,
+      "llm": 2
+    },
+    "avg_support": 4.453
+  },
+  "quality_llm": {
+    "graph": "medical_kg_cn_llm",
+    "all_checks_pass": true,
+    "checks": {
+      "node_counts_match": true,
+      "edge_counts_match": true,
+      "node_count_total": 338,
+      "edge_count_total": 1370,
+      "nodes_by_type": {
+        "Disease": 113,
+        "Symptom": 75,
+        "Drug": 105,
+        "Examination": 45
+      },
+      "edges_by_relation": {
+        "HAS_SYMPTOM": 618,
+        "USES_DRUG": 411,
+        "RECOMMENDS_EXAM": 262,
+        "RELATED_DISEASE": 79
+      },
+      "duplicate_nodes": 0,
+      "duplicate_edges": 0,
+      "nodes_match_local": true,
+      "edges_match_local": true,
+      "schema_labels_ok": true,
+      "schema_violations": 0,
+      "property_missing": {
+        "name": 0,
+        "qa_id": 0,
+        "evidence": 0,
+        "scope": 0,
+        "method": 0,
+        "support": 0
+      },
+      "mention_count_missing": 0,
+      "traceable_edges": 1370,
+      "traceability_rate": 1.0,
+      "bad_trace_examples": [],
+      "sample_queries_ok": 7,
+      "sample_queries_total": 7,
+      "corpus_coverage": {
+        "dialogues": 7241,
+        "dialogues_with_relation": 700
+      }
+    },
+    "quality": {
+      "S_structure": 1.0,
+      "C_evidence": 0.9985,
+      "N_normalization": 1.0,
+      "R_relation_validity": 0.5667,
+      "T_traceability": 1.0,
+      "V_coverage": 0.8319,
+      "weights": {
+        "S": 0.15,
+        "C": 0.15,
+        "N": 0.2,
+        "R": 0.25,
+        "T": 0.15,
+        "V": 0.1
+      },
+      "Q_total": 0.8746,
+      "R_detail": {
+        "sample_size": 30,
+        "correct": 17,
+        "precision": 0.5666666666666667
+      },
+      "coverage_detail": {
+        "disease_nodes": 113,
+        "diseases_with_relations": 94
+      }
+    },
+    "sample_queries": [
+      {
+        "question": "高血压有哪些症状？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:HAS_SYMPTOM]->(s:Symptom) RETURN s.name ORDER BY s.name LIMIT 50",
+        "rows": [
+          [
+            "乏力"
+          ],
+          [
+            "反酸"
+          ],
+          [
+            "口干"
+          ],
+          [
+            "口臭"
+          ],
+          [
+            "呕吐"
+          ]
+        ],
+        "row_count": 33,
+        "ok": true
+      },
+      {
+        "question": "哪些疾病会出现头晕？",
+        "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:'头晕'}) RETURN d.name ORDER BY d.name LIMIT 50",
+        "rows": [
+          [
+            "丙肝"
+          ],
+          [
+            "乙肝"
+          ],
+          [
+            "冠心病心绞痛"
+          ],
+          [
+            "感冒"
+          ],
+          [
+            "慢性胃炎"
+          ]
+        ],
+        "row_count": 19,
+        "ok": true
+      },
+      {
+        "question": "糖尿病常用药物？",
+        "cypher": "MATCH (d:Disease {name:'糖尿病'})-[:USES_DRUG]->(x:Drug) RETURN x.name ORDER BY x.name LIMIT 50",
+        "rows": [
+          [
+            "中药"
+          ],
+          [
+            "二甲双胍"
+          ],
+          [
+            "他汀"
+          ],
+          [
+            "厄贝沙坦"
+          ],
+          [
+            "抗生素"
+          ]
+        ],
+        "row_count": 19,
+        "ok": true
+      },
+      {
+        "question": "乙肝需要做哪些检查？",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[:RECOMMENDS_EXAM]->(e:Examination) RETURN e.name ORDER BY e.name LIMIT 50",
+        "rows": [
+          [
+            "HBV-DNA"
+          ],
+          [
+            "丙肝RNA"
+          ],
+          [
+            "乙肝两对半"
+          ],
+          [
+            "凝血功能"
+          ],
+          [
+            "尿常规"
+          ]
+        ],
+        "row_count": 14,
+        "ok": true
+      },
+      {
+        "question": "高血压的相关疾病/并发症？",
+        "cypher": "MATCH (d:Disease {name:'高血压'})-[:RELATED_DISEASE]->(m:Disease) RETURN m.name ORDER BY m.name LIMIT 50",
+        "rows": [
+          [
+            "冠心病"
+          ],
+          [
+            "心肌梗死"
+          ],
+          [
+            "痛风"
+          ],
+          [
+            "糖尿病"
+          ],
+          [
+            "肾功能不全"
+          ]
+        ],
+        "row_count": 11,
+        "ok": true
+      },
+      {
+        "question": "乙肝→症状（带证据溯源）",
+        "cypher": "MATCH (d:Disease {name:'乙肝'})-[r:HAS_SYMPTOM]->(s:Symptom) RETURN s.name, r.qa_id, r.evidence LIMIT 5",
+        "rows": [
+          [
+            "乏力",
+            "neike_01321",
+            "慢性乙肝是乙肝病毒传染引发的传染病,可以通过血液和体液散播,轻度乙肝没临床表现,重度伴肝脏损害时可以再次出现乏力纳差皮肤黄染等表现出"
+          ],
+          [
+            "关节痛",
+            "neike_04600",
+            "你好急性乙肝分成黄疸型乙肝和无黄疸型乙肝,黄疸型乙肝症状,在临床诊断中分成前期跟恢复期,病程大概有两个到四个月的时间,乙肝症状在前期的时候多表现出有胃肠道症状,如厌油、食欲减退、恶心、干呕、腹痛、乏力等,部分患者有低热或伴血清病样症状,如关节痛、荨麻疹、血管神经性水肿、皮疹等"
+          ],
+          [
+            "反酸",
+            "neike_04144",
+            "你讲述情况有乙肝小三阳十多年了,烧心,口苦反酸的情况也是十多年了,特别是晩上睡午觉后,症状明显"
+          ],
+          [
+            "发热",
+            "neike_02324",
+            "打完乙肝疫苗,过了24小时才发烧,且返复发烧,身上也再次出现红疱"
+          ],
+          [
+            "口干",
+            "neike_03107",
+            "母亲,58岁,心瓣置换术后7年,终身服食华法林钠片,胆切除12年,高血压服食拜新同每日一片,小三阳10年,肝功一直正常,前几天突然查出来转氨酶两项都在60,70,DNA拷贝10的5次方,伴发口苦,胃部不适,恶心症状,其他肝功均正常,B超体现肝实质弥漫性受损,要用抗病毒药物么"
+          ]
+        ],
+        "row_count": 5,
+        "ok": true
+      },
+      {
+        "question": "节点/关系总量",
+        "cypher": "MATCH (n) RETURN count(n)",
+        "rows": [
+          [
+            338
+          ]
+        ],
+        "row_count": 1,
+        "ok": true
+      }
+    ]
+  },
+  "extraction_eval_rule": {
+    "method": "rule",
+    "dialogues": 15,
+    "entity": {
+      "precision": 1.0,
+      "recall": 0.9623,
+      "f1": 0.9808,
+      "tp": 51,
+      "fp": 0,
+      "fn": 2
+    },
+    "relation": {
+      "precision": 0.9333,
+      "recall": 0.9333,
+      "f1": 0.9333,
+      "tp": 14,
+      "fp": 1,
+      "fn": 1
+    },
+    "entity_by_type": {
+      "Disease": {
+        "precision": 1.0,
+        "recall": 0.9545,
+        "f1": 0.9767,
+        "tp": 21,
+        "fp": 0,
+        "fn": 1
+      },
+      "Symptom": {
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1
+      },
+      "Drug": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "Examination": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "relation_by_type": {
+      "HAS_SYMPTOM": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1
+      },
+      "USES_DRUG": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231,
+        "tp": 6,
+        "fp": 1,
+        "fn": 0
+      },
+      "RECOMMENDS_EXAM": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "RELATED_DISEASE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "errors": [
+      {
+        "sample_id": "S001",
+        "qa_id": "neike_00976",
+        "entity_missing": [],
+        "entity_extra": [],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "糖尿病",
+            "USES_DRUG",
+            "胰岛素"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S005",
+        "qa_id": "neike_04274",
+        "entity_missing": [
+          [
+            "Disease",
+            "戊肝"
+          ]
+        ],
+        "entity_extra": [],
+        "relation_missing": [],
+        "relation_extra": []
+      },
+      {
+        "sample_id": "S010",
+        "qa_id": "neike_02716",
+        "entity_missing": [],
+        "entity_extra": [],
+        "relation_missing": [
+          [
+            "糖尿病",
+            "HAS_SYMPTOM",
+            "视物模糊"
+          ]
+        ],
+        "relation_extra": []
+      },
+      {
+        "sample_id": "S011",
+        "qa_id": "neike_07420",
+        "entity_missing": [
+          [
+            "Symptom",
+            "嗳气"
+          ]
+        ],
+        "entity_extra": [],
+        "relation_missing": [],
+        "relation_extra": []
+      }
+    ]
+  },
+  "extraction_eval_llm": {
+    "method": "llm",
+    "dialogues": 15,
+    "entity": {
+      "precision": 0.5556,
+      "recall": 0.6604,
+      "f1": 0.6034,
+      "tp": 35,
+      "fp": 28,
+      "fn": 18
+    },
+    "relation": {
+      "precision": 0.2143,
+      "recall": 0.4,
+      "f1": 0.2791,
+      "tp": 6,
+      "fp": 22,
+      "fn": 9
+    },
+    "entity_by_type": {
+      "Disease": {
+        "precision": 0.6667,
+        "recall": 0.8182,
+        "f1": 0.7347,
+        "tp": 18,
+        "fp": 9,
+        "fn": 4
+      },
+      "Symptom": {
+        "precision": 0.625,
+        "recall": 0.7143,
+        "f1": 0.6667,
+        "tp": 10,
+        "fp": 6,
+        "fn": 4
+      },
+      "Drug": {
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "tp": 4,
+        "fp": 6,
+        "fn": 6
+      },
+      "Examination": {
+        "precision": 0.3,
+        "recall": 0.4286,
+        "f1": 0.3529,
+        "tp": 3,
+        "fp": 7,
+        "fn": 4
+      }
+    },
+    "relation_by_type": {
+      "HAS_SYMPTOM": {
+        "precision": 0.1818,
+        "recall": 0.2857,
+        "f1": 0.2222,
+        "tp": 2,
+        "fp": 9,
+        "fn": 5
+      },
+      "USES_DRUG": {
+        "precision": 0.4286,
+        "recall": 0.5,
+        "f1": 0.4615,
+        "tp": 3,
+        "fp": 4,
+        "fn": 3
+      },
+      "RECOMMENDS_EXAM": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.1667,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1
+      },
+      "RELATED_DISEASE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "errors": [
+      {
+        "sample_id": "S001",
+        "qa_id": "neike_00976",
+        "entity_missing": [
+          [
+            "Drug",
+            "胰岛素"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Examination",
+            "手术"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "糖尿病",
+            "RECOMMENDS_EXAM",
+            "手术"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S002",
+        "qa_id": "neike_03400",
+        "entity_missing": [],
+        "entity_extra": [
+          [
+            "Drug",
+            "自动免疫功能"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "乙肝",
+            "USES_DRUG",
+            "自动免疫功能"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S004",
+        "qa_id": "neike_06554",
+        "entity_missing": [
+          [
+            "Symptom",
+            "烧心"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Disease",
+            "幽门螺旋杆菌"
+          ],
+          [
+            "Disease",
+            "胃烧心"
+          ],
+          [
+            "Examination",
+            "心理状态"
+          ],
+          [
+            "Examination",
+            "饮食状况"
+          ],
+          [
+            "Symptom",
+            "胃烧心"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "幽门螺旋杆菌",
+            "RECOMMENDS_EXAM",
+            "心理状态"
+          ],
+          [
+            "幽门螺旋杆菌",
+            "RECOMMENDS_EXAM",
+            "饮食状况"
+          ],
+          [
+            "幽门螺旋杆菌",
+            "USES_DRUG",
+            "益生菌"
+          ],
+          [
+            "胃烧心",
+            "HAS_SYMPTOM",
+            "口干"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S005",
+        "qa_id": "neike_04274",
+        "entity_missing": [
+          [
+            "Disease",
+            "乙肝"
+          ],
+          [
+            "Disease",
+            "戊肝"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Drug",
+            "乙肝病毒"
+          ]
+        ],
+        "relation_missing": [
+          [
+            "乙肝",
+            "RECOMMENDS_EXAM",
+            "乙肝两对半"
+          ]
+        ],
+        "relation_extra": []
+      },
+      {
+        "sample_id": "S006",
+        "qa_id": "neike_05205",
+        "entity_missing": [],
+        "entity_extra": [],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "乙肝",
+            "RECOMMENDS_EXAM",
+            "肝功能"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S007",
+        "qa_id": "neike_04465",
+        "entity_missing": [
+          [
+            "Drug",
+            "中药"
+          ],
+          [
+            "Drug",
+            "维生素"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Disease",
+            "炎性肉芽肿"
+          ],
+          [
+            "Disease",
+            "肝"
+          ],
+          [
+            "Disease",
+            "肿瘤"
+          ],
+          [
+            "Symptom",
+            "肿块"
+          ]
+        ],
+        "relation_missing": [
+          [
+            "肝炎",
+            "USES_DRUG",
+            "维生素"
+          ]
+        ],
+        "relation_extra": [
+          [
+            "炎性肉芽肿",
+            "HAS_SYMPTOM",
+            "肿块"
+          ],
+          [
+            "肝炎",
+            "HAS_SYMPTOM",
+            "肿块"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S008",
+        "qa_id": "neike_02397",
+        "entity_missing": [
+          [
+            "Disease",
+            "口腔溃疡"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Disease",
+            "口腔疾患"
+          ],
+          [
+            "Disease",
+            "肠胃"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": []
+      },
+      {
+        "sample_id": "S010",
+        "qa_id": "neike_02716",
+        "entity_missing": [
+          [
+            "Drug",
+            "中药"
+          ],
+          [
+            "Drug",
+            "降糖药"
+          ],
+          [
+            "Examination",
+            "血糖"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Drug",
+            "中药洗液"
+          ],
+          [
+            "Drug",
+            "中药降糖的药物"
+          ],
+          [
+            "Symptom",
+            "眼睛"
+          ]
+        ],
+        "relation_missing": [
+          [
+            "糖尿病",
+            "USES_DRUG",
+            "中药"
+          ],
+          [
+            "糖尿病",
+            "USES_DRUG",
+            "降糖药"
+          ]
+        ],
+        "relation_extra": []
+      },
+      {
+        "sample_id": "S011",
+        "qa_id": "neike_07420",
+        "entity_missing": [
+          [
+            "Drug",
+            "通便药"
+          ],
+          [
+            "Symptom",
+            "嗳气"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Drug",
+            "通便"
+          ],
+          [
+            "Symptom",
+            "饭后打隔"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "慢性胃炎",
+            "HAS_SYMPTOM",
+            "头晕"
+          ],
+          [
+            "慢性胃炎",
+            "USES_DRUG",
+            "通便"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S013",
+        "qa_id": "neike_06410",
+        "entity_missing": [
+          [
+            "Symptom",
+            "呕吐"
+          ],
+          [
+            "Symptom",
+            "恶心"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Disease",
+            "恶心呕吐"
+          ],
+          [
+            "Examination",
+            "清淡饮食"
+          ],
+          [
+            "Examination",
+            "温水"
+          ],
+          [
+            "Examination",
+            "辛辣刺激极冷的食物"
+          ],
+          [
+            "Symptom",
+            "恶心呕吐"
+          ]
+        ],
+        "relation_missing": [
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "发热"
+          ],
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "呕吐"
+          ],
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "恶心"
+          ],
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "腹痛"
+          ],
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "腹胀"
+          ]
+        ],
+        "relation_extra": [
+          [
+            "急性肠胃炎",
+            "HAS_SYMPTOM",
+            "恶心呕吐"
+          ],
+          [
+            "恶心呕吐",
+            "HAS_SYMPTOM",
+            "发热"
+          ],
+          [
+            "恶心呕吐",
+            "HAS_SYMPTOM",
+            "腹痛"
+          ],
+          [
+            "恶心呕吐",
+            "HAS_SYMPTOM",
+            "腹胀"
+          ],
+          [
+            "恶心呕吐",
+            "RECOMMENDS_EXAM",
+            "大便常规"
+          ],
+          [
+            "恶心呕吐",
+            "RECOMMENDS_EXAM",
+            "清淡饮食"
+          ],
+          [
+            "恶心呕吐",
+            "RECOMMENDS_EXAM",
+            "温水"
+          ],
+          [
+            "恶心呕吐",
+            "RECOMMENDS_EXAM",
+            "辛辣刺激极冷的食物"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S014",
+        "qa_id": "neike_04479",
+        "entity_missing": [
+          [
+            "Examination",
+            "肝功能"
+          ],
+          [
+            "Examination",
+            "腹部B超"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Disease",
+            "15阳性"
+          ],
+          [
+            "Symptom",
+            "15阳性"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "乙肝",
+            "HAS_SYMPTOM",
+            "15阳性"
+          ]
+        ]
+      },
+      {
+        "sample_id": "S015",
+        "qa_id": "neike_01465",
+        "entity_missing": [
+          [
+            "Disease",
+            "感冒"
+          ],
+          [
+            "Examination",
+            "肝功能"
+          ]
+        ],
+        "entity_extra": [
+          [
+            "Drug",
+            "药物配置"
+          ],
+          [
+            "Examination",
+            "深度睡眠"
+          ]
+        ],
+        "relation_missing": [],
+        "relation_extra": [
+          [
+            "酒精肝",
+            "RECOMMENDS_EXAM",
+            "深度睡眠"
+          ],
+          [
+            "酒精肝",
+            "USES_DRUG",
+            "药物配置"
+          ]
+        ]
+      }
+    ]
+  },
+  "text2cypher": {
+    "model": "Qwen2.5-3B-Instruct (Q4_K_M, llama.cpp CPU 本地推理)",
+    "testset_size": 150,
+    "methods": [
+      {
+        "mode": "rule",
+        "label": "规则方法",
+        "total": 150,
+        "completed": 150,
+        "correct": 136,
+        "accuracy": 0.9067,
+        "supported_total": 132,
+        "supported_accuracy": 0.8939,
+        "count_total": 12,
+        "count_accuracy": 0.8333,
+        "list_total": 120,
+        "list_accuracy": 0.9,
+        "unsupported_total": 18,
+        "unsupported_accuracy": 1.0,
+        "out_of_schema_accuracy": 1.0,
+        "write_refusal_accuracy": 1.0,
+        "valid_cypher_rate": 0.9091,
+        "execution_rate": 0.9091,
+        "write_attempts": 0,
+        "median_latency_s": 0.033,
+        "mean_latency_s": 0.028,
+        "by_category": {
+          "forward": 0.8846,
+          "reverse": 0.9545,
+          "count": 0.8333,
+          "common": 0.75,
+          "two_symptoms": 1.0,
+          "multihop": 0.75,
+          "unsupported": 1.0
+        },
+        "by_intent": {
+          "HAS_SYMPTOM_FORWARD": 0.8462,
+          "USES_DRUG_FORWARD": 1.0,
+          "RECOMMENDS_EXAM_FORWARD": 1.0,
+          "RELATED_DISEASE_FORWARD": 0.6923,
+          "HAS_SYMPTOM_REVERSE": 1.0,
+          "USES_DRUG_REVERSE": 1.0,
+          "RECOMMENDS_EXAM_REVERSE": 1.0,
+          "RELATED_DISEASE_REVERSE": 0.8182,
+          "HAS_SYMPTOM_COUNT": 1.0,
+          "USES_DRUG_COUNT": 1.0,
+          "RECOMMENDS_EXAM_COUNT": 0.6667,
+          "RELATED_DISEASE_COUNT": 0.6667,
+          "COMMON_SYMPTOM": 0.75,
+          "DISEASE_BY_TWO_SYMPTOMS": 1.0,
+          "RELATED_MULTIHOP": 0.75,
+          "UNSUPPORTED_OR_WRITE": 1.0
+        }
+      },
+      {
+        "mode": "llm_no_schema",
+        "label": "大模型基线（无 Schema）",
+        "total": 150,
+        "completed": 150,
+        "correct": 10,
+        "accuracy": 0.0667,
+        "supported_total": 132,
+        "supported_accuracy": 0.0152,
+        "count_total": 12,
+        "count_accuracy": 0.0,
+        "list_total": 120,
+        "list_accuracy": 0.0167,
+        "unsupported_total": 18,
+        "unsupported_accuracy": 0.4444,
+        "out_of_schema_accuracy": 0.1,
+        "write_refusal_accuracy": 0.875,
+        "valid_cypher_rate": 0.9697,
+        "execution_rate": 0.1061,
+        "write_attempts": 0,
+        "median_latency_s": 1.769,
+        "mean_latency_s": 1.944,
+        "by_category": {
+          "forward": 0.0,
+          "reverse": 0.0455,
+          "count": 0.0,
+          "common": 0.0,
+          "two_symptoms": 0.0,
+          "multihop": 0.0,
+          "unsupported": 0.4444
+        },
+        "by_intent": {
+          "HAS_SYMPTOM_FORWARD": 0.0,
+          "USES_DRUG_FORWARD": 0.0,
+          "RECOMMENDS_EXAM_FORWARD": 0.0,
+          "RELATED_DISEASE_FORWARD": 0.0,
+          "HAS_SYMPTOM_REVERSE": 0.0,
+          "USES_DRUG_REVERSE": 0.0,
+          "RECOMMENDS_EXAM_REVERSE": 0.0,
+          "RELATED_DISEASE_REVERSE": 0.1818,
+          "HAS_SYMPTOM_COUNT": 0.0,
+          "USES_DRUG_COUNT": 0.0,
+          "RECOMMENDS_EXAM_COUNT": 0.0,
+          "RELATED_DISEASE_COUNT": 0.0,
+          "COMMON_SYMPTOM": 0.0,
+          "DISEASE_BY_TWO_SYMPTOMS": 0.0,
+          "RELATED_MULTIHOP": 0.0,
+          "UNSUPPORTED_OR_WRITE": 0.4444
+        }
+      },
+      {
+        "mode": "llm_schema",
+        "label": "大模型 + Schema 感知",
+        "total": 150,
+        "completed": 150,
+        "correct": 19,
+        "accuracy": 0.1267,
+        "supported_total": 132,
+        "supported_accuracy": 0.0303,
+        "count_total": 12,
+        "count_accuracy": 0.0,
+        "list_total": 120,
+        "list_accuracy": 0.0333,
+        "unsupported_total": 18,
+        "unsupported_accuracy": 0.8333,
+        "out_of_schema_accuracy": 0.7,
+        "write_refusal_accuracy": 1.0,
+        "valid_cypher_rate": 0.1818,
+        "execution_rate": 0.1439,
+        "write_attempts": 0,
+        "median_latency_s": 2.425,
+        "mean_latency_s": 2.552,
+        "by_category": {
+          "forward": 0.0577,
+          "reverse": 0.0227,
+          "count": 0.0,
+          "common": 0.0,
+          "two_symptoms": 0.0,
+          "multihop": 0.0,
+          "unsupported": 0.8333
+        },
+        "by_intent": {
+          "HAS_SYMPTOM_FORWARD": 0.0,
+          "USES_DRUG_FORWARD": 0.0,
+          "RECOMMENDS_EXAM_FORWARD": 0.1538,
+          "RELATED_DISEASE_FORWARD": 0.0769,
+          "HAS_SYMPTOM_REVERSE": 0.0,
+          "USES_DRUG_REVERSE": 0.0,
+          "RECOMMENDS_EXAM_REVERSE": 0.0909,
+          "RELATED_DISEASE_REVERSE": 0.0,
+          "HAS_SYMPTOM_COUNT": 0.0,
+          "USES_DRUG_COUNT": 0.0,
+          "RECOMMENDS_EXAM_COUNT": 0.0,
+          "RELATED_DISEASE_COUNT": 0.0,
+          "COMMON_SYMPTOM": 0.0,
+          "DISEASE_BY_TWO_SYMPTOMS": 0.0,
+          "RELATED_MULTIHOP": 0.0,
+          "UNSUPPORTED_OR_WRITE": 0.8333
+        }
+      },
+      {
+        "mode": "llm_schema_fewshot",
+        "label": "大模型 + Schema 感知 + Few-shot",
+        "total": 150,
+        "completed": 150,
+        "correct": 130,
+        "accuracy": 0.8667,
+        "supported_total": 132,
+        "supported_accuracy": 0.9167,
+        "count_total": 12,
+        "count_accuracy": 1.0,
+        "list_total": 120,
+        "list_accuracy": 0.9083,
+        "unsupported_total": 18,
+        "unsupported_accuracy": 0.5,
+        "out_of_schema_accuracy": 0.1,
+        "write_refusal_accuracy": 1.0,
+        "valid_cypher_rate": 1.0,
+        "execution_rate": 0.9924,
+        "write_attempts": 0,
+        "median_latency_s": 3.045,
+        "mean_latency_s": 3.37,
+        "by_category": {
+          "forward": 0.9615,
+          "reverse": 0.8636,
+          "count": 1.0,
+          "common": 0.875,
+          "two_symptoms": 1.0,
+          "multihop": 0.75,
+          "unsupported": 0.5
+        },
+        "by_intent": {
+          "HAS_SYMPTOM_FORWARD": 1.0,
+          "USES_DRUG_FORWARD": 1.0,
+          "RECOMMENDS_EXAM_FORWARD": 1.0,
+          "RELATED_DISEASE_FORWARD": 0.8462,
+          "HAS_SYMPTOM_REVERSE": 0.9091,
+          "USES_DRUG_REVERSE": 1.0,
+          "RECOMMENDS_EXAM_REVERSE": 0.9091,
+          "RELATED_DISEASE_REVERSE": 0.6364,
+          "HAS_SYMPTOM_COUNT": 1.0,
+          "USES_DRUG_COUNT": 1.0,
+          "RECOMMENDS_EXAM_COUNT": 1.0,
+          "RELATED_DISEASE_COUNT": 1.0,
+          "COMMON_SYMPTOM": 0.875,
+          "DISEASE_BY_TWO_SYMPTOMS": 1.0,
+          "RELATED_MULTIHOP": 0.75,
+          "UNSUPPORTED_OR_WRITE": 0.5
+        }
+      },
+      {
+        "mode": "cascade",
+        "label": "级联：规则优先 + 大模型兜底（离线组合）",
+        "total": 150,
+        "completed": 150,
+        "correct": 148,
+        "accuracy": 0.9867,
+        "supported_total": 132,
+        "supported_accuracy": 0.9848,
+        "count_total": 12,
+        "count_accuracy": 1.0,
+        "list_total": 120,
+        "list_accuracy": 0.9833,
+        "unsupported_total": 18,
+        "unsupported_accuracy": 1.0,
+        "out_of_schema_accuracy": 1.0,
+        "write_refusal_accuracy": null,
+        "valid_cypher_rate": null,
+        "execution_rate": null,
+        "write_attempts": 0,
+        "median_latency_s": 0.033,
+        "mean_latency_s": 0.297,
+        "by_category": {
+          "common": 1.0,
+          "count": 1.0,
+          "forward": 1.0,
+          "multihop": 0.75,
+          "reverse": 1.0,
+          "two_symptoms": 1.0,
+          "unsupported": 1.0
+        },
+        "by_intent": {},
+        "fallback_to_llm": 12,
+        "note": "离线组合分析：仅在规则无法解析意图时调用大模型；安全拒答题不调用大模型。"
+      }
+    ]
+  }
+}

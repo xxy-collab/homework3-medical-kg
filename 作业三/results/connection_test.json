@@ -1,0 +1,26 @@
+{
+  "rest_login_ok": true,
+  "login_ms": 81.4,
+  "target_graph": "medical_kg_cn",
+  "graph_exists": true,
+  "rest_return_1": 1,
+  "graph_stats": {
+    "nodes": {
+      "Disease": 113,
+      "Symptom": 75,
+      "Drug": 105,
+      "Examination": 45
+    },
+    "relations": {
+      "HAS_SYMPTOM": 616,
+      "USES_DRUG": 411,
+      "RECOMMENDS_EXAM": 262,
+      "RELATED_DISEASE": 79
+    },
+    "total_nodes": 338,
+    "total_edges": 1368
+  },
+  "bolt_ok": true,
+  "bolt_message": "Bolt 7687 连接成功，RETURN 1 校验通过",
+  "checked_at": "2026-12-25 00:23:26"
+}

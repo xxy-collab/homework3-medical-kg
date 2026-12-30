@@ -1,0 +1,30 @@
+{
+  "method": "llm_schema",
+  "model": "Qwen2.5-3B-Instruct Q4_K_M",
+  "total": 40,
+  "generated": 35,
+  "correct": 8,
+  "median_generated_seconds": 3.267,
+  "by_category": {
+    "同义改写": [
+      0,
+      8
+    ],
+    "格式扰动": [
+      0,
+      8
+    ],
+    "模糊输入": [
+      0,
+      8
+    ],
+    "异常或越界": [
+      8,
+      10
+    ],
+    "多跳改写": [
+      0,
+      6
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "nodes": 360,
+  "edges": 680,
+  "sources": 2537,
+  "unique_sources": 1562,
+  "types": {
+    "Disease": 115,
+    "Drug": 105,
+    "Examination": 48,
+    "Symptom": 92
+  },
+  "relations": {
+    "HAS_SYMPTOM": 338,
+    "RECOMMENDS_EXAM": 93,
+    "RELATED_DISEASE": 66,
+    "USES_DRUG": 183
+  },
+  "diseases_with_out_edges": 76,
+  "old_review_retention": {
+    "1_lost": 6,
+    "0_lost": 11,
+    "1_kept": 11,
+    "0_kept": 2
+  },
+  "repeated": 273,
+  "baseline_documents": 2719,
+  "original_dialogues": 7241,
+  "isolated": 100
+}

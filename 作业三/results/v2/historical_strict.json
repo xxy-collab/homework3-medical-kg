@@ -1,0 +1,49 @@
+{
+  "rule": {
+    "original": 136,
+    "strict": 136,
+    "changed": [],
+    "strict_unseen_text": 135,
+    "explicit_refusal": 18,
+    "executed": 120
+  },
+  "llm_no_schema": {
+    "original": 10,
+    "strict": 8,
+    "changed": [
+      "T145",
+      "T148"
+    ],
+    "strict_unseen_text": 8,
+    "explicit_refusal": 6,
+    "executed": 14
+  },
+  "llm_schema": {
+    "original": 19,
+    "strict": 8,
+    "changed": [
+      "T135",
+      "T136",
+      "T138",
+      "T140",
+      "T141",
+      "T142",
+      "T144",
+      "T145",
+      "T147",
+      "T149",
+      "T150"
+    ],
+    "strict_unseen_text": 7,
+    "explicit_refusal": 4,
+    "executed": 19
+  },
+  "llm_schema_fewshot": {
+    "original": 130,
+    "strict": 130,
+    "changed": [],
+    "strict_unseen_text": 130,
+    "explicit_refusal": 9,
+    "executed": 131
+  }
+}

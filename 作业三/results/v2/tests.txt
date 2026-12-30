@@ -1,0 +1,14 @@
+test_dont_infer (__main__.TestV2.test_dont_infer) ... ok
+test_edges (__main__.TestV2.test_edges) ... ok
+test_evidence (__main__.TestV2.test_evidence) ... ok
+test_paths (__main__.TestV2.test_paths) ... ok
+test_readonly (__main__.TestV2.test_readonly) ... ok
+test_refusal (__main__.TestV2.test_refusal) ... ok
+test_regression (__main__.TestV2.test_regression) ... ok
+test_separation (__main__.TestV2.test_separation) ... ok
+test_strict_scoring (__main__.TestV2.test_strict_scoring) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.982s
+
+OK
